@@ -180,14 +180,10 @@ textarea{
 
     z-index: 4;
 
-    padding: 60px 20px 0;
+    padding: 34px 16px 0;
 
-    text-align: center;
-    color: #2b3b47;
-
-    text-shadow:
-        0 2px 26px rgba(255,255,255,.85),
-        0 1px 4px rgba(255,255,255,.55);
+    display: flex;
+    justify-content: center;
 
     transform: translate3d(0, 0, 70px) scale(.9417);
     transform-origin: 50% 50%;
@@ -196,36 +192,92 @@ textarea{
     pointer-events: none;
 }
 
+.intro-plaque{
+    position: relative;
+    width: min(350px, 92vw);
+    padding: 18px 20px 16px;
+    border-radius: 26px;
+    background: linear-gradient(170deg, rgba(255, 252, 246, 0.86) 0%, rgba(255, 244, 232, 0.76) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(200, 155, 85, 0.75);
+    box-shadow:
+        0 18px 42px rgba(43, 59, 71, 0.16),
+        inset 0 0 0 4px rgba(255, 255, 255, 0.55);
+    text-align: center;
+    color: #493b37;
+}
+
+.intro-plaque::before{
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 20px;
+    border: 0.75px solid rgba(200, 155, 85, 0.45);
+    pointer-events: none;
+}
+
+.intro-lotus{
+    display: block;
+    width: 34px;
+    height: 18px;
+    margin: 0 auto 6px;
+}
+
 .intro-names-kicker{
-    font: 600 11px Arial, sans-serif;
-    letter-spacing: .34em;
+    font: 600 9.5px Arial, sans-serif;
+    letter-spacing: .3em;
     text-transform: uppercase;
-    margin-bottom: 16px;
-    opacity: .72;
+    color: #8c642b;
+    margin-bottom: 8px;
 }
 
 .intro-names-title{
     font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(40px, 7vw, 82px);
+    font-size: clamp(32px, 8.2vw, 62px);
     font-weight: 500;
-    line-height: .95;
+    line-height: 1.02;
     letter-spacing: .02em;
+    background: linear-gradient(115deg, #493b37 0%, #8c5f1a 35%, #c89b55 50%, #493b37 72%, #8c5f1a 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: introFoilShimmer 6s linear infinite;
 }
 
 .intro-names-title span{
     color: #d9828b;
+    -webkit-text-fill-color: #d9828b;
     font-style: italic;
-    font-size: .58em;
+    font-size: .62em;
     display: inline-block;
-    padding: 0 .12em;
-    transform: translateY(-.08em);
+    padding: 0 .1em;
+    transform: translateY(-.06em);
 }
 
 .intro-names-date{
-    margin-top: 16px;
-    font-size: 15px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font: 600 11px Arial, sans-serif;
     letter-spacing: .28em;
-    opacity: .78;
+    color: #6d5247;
+}
+
+.intro-names-date::before,
+.intro-names-date::after{
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200, 155, 85, 0.85), transparent);
+}
+
+@keyframes introFoilShimmer{
+    0%{ background-position: 0% 50%; }
+    100%{ background-position: 220% 50%; }
 }
 
 /* ---- Temple — MID plane (z = 0), own 3D context ---- */
@@ -3581,16 +3633,25 @@ button {
         id="introNames"
         aria-hidden="true"
     >
-        <div class="intro-names-kicker">
-            Together with their families
-        </div>
+        <div class="intro-plaque">
+            <svg class="intro-lotus" viewBox="0 0 40 20" fill="none" aria-hidden="true">
+                <path d="M20 2 C17 8, 17 14, 20 18 C23 14, 23 8, 20 2Z" fill="#c89b55"/>
+                <path d="M18 16 C12 15, 10 10, 12 6 C16 9, 17 13, 18 16Z" fill="#d9828b" fill-opacity="0.8"/>
+                <path d="M22 16 C28 15, 30 10, 28 6 C24 9, 23 13, 22 16Z" fill="#d9828b" fill-opacity="0.8"/>
+                <path d="M4 16 Q11 14 16 17 M24 17 Q29 14 36 16" stroke="#c89b55" stroke-width="0.9" stroke-linecap="round"/>
+            </svg>
 
-        <div class="intro-names-title">
-            Sushant <span>&amp;</span> Ankita
-        </div>
+            <div class="intro-names-kicker">
+                Together with their families
+            </div>
 
-        <div class="intro-names-date">
-            27 · 12 · 2026
+            <div class="intro-names-title">
+                Sushant <span>&amp;</span> Ankita
+            </div>
+
+            <div class="intro-names-date">
+                ✦ 27 · 12 · 2026 ✦
+            </div>
         </div>
     </div>
 
