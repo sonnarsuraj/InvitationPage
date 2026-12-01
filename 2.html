@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Sushant &amp; Ankita — Wedding Invitation</title>
   <meta name="description" content="Together with their families, Sushant &amp; Ankita invite you to celebrate their wedding on Sunday, 27 December 2026 at Aher Garden, Pune." />
   <meta name="theme-color" content="#6e1f2f" />
@@ -47,6 +47,7 @@
 
     html {
       scroll-behavior: smooth;
+      touch-action: manipulation;
       background: var(--ivory);
       color: var(--text-dark);
       font-family: var(--font-body);
@@ -2746,6 +2747,19 @@
           document.body.classList.add("locked");
         }, 420);
       });
+    })();
+
+    /* Disable double-tap & pinch zoom on mobile */
+    (function(){
+      let lastTouchEnd = 0;
+      document.addEventListener("touchend", (e) => {
+        if (e.target.closest("button, a, input, select, textarea, [role='button']")) return;
+        const now = Date.now();
+        if (now - lastTouchEnd <= 300) e.preventDefault();
+        lastTouchEnd = now;
+      }, { passive: false });
+      document.addEventListener("dblclick", (e) => e.preventDefault(), { passive: false });
+      document.addEventListener("gesturestart", (e) => e.preventDefault());
     })();
   </script>
 </body>

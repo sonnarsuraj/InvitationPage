@@ -2,7 +2,7 @@
 <html lang="en" class="intro-active">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="description" content="Together with their families, Sushant &amp; Ankita invite you to celebrate their wedding on Sunday, 27 December 2026 at Aher Garden, Pune.">
 <!-- Link preview (WhatsApp / Facebook / iMessage). -->
 <meta property="og:type" content="website">
@@ -45,6 +45,7 @@
 
 html{
     scroll-behavior:smooth;
+    touch-action:manipulation;
 }
 
 body{
@@ -5686,6 +5687,19 @@ if(rsvpForm && rsvpMessage){
         }
     });
 
+})();
+
+/* Disable double-tap & pinch zoom on mobile */
+(function(){
+    let lastTouchEnd = 0;
+    document.addEventListener("touchend", function(e){
+        if(e.target.closest("button, a, input, select, textarea, [role='button']")){ return; }
+        const now = Date.now();
+        if(now - lastTouchEnd <= 300){ e.preventDefault(); }
+        lastTouchEnd = now;
+    }, { passive: false });
+    document.addEventListener("dblclick", function(e){ e.preventDefault(); }, { passive: false });
+    document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 })();
 
 </script>
