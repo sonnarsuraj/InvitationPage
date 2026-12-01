@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sushant &amp; Ankita — macOS Wedding Invitation</title>
+  <meta name="description" content="Together with their families, Sushant &amp; Ankita invite you to celebrate their wedding on Sunday, 27 December 2026 at Aher Garden, Pune." />
+  <meta name="theme-color" content="#f7e6da" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sushant &amp; Ankita — Wedding Invitation" />
+  <meta property="og:description" content="Together with their families, Sushant &amp; Ankita invite you to celebrate their wedding on Sunday, 27 December 2026 at Aher Garden, Pune." />
+  <meta property="og:url" content="https://sushantankita.vercel.app/3" />
+  <meta property="og:image" content="https://sushantankita.vercel.app/assets/og-preview.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --sf: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --serif: "Playfair Display", Georgia, serif;
+      --glass: rgba(255, 252, 248, 0.76);
+      --glass-strong: rgba(255, 253, 250, 0.88);
+      --border: rgba(255, 255, 255, 0.72);
+      --ink: #2c1e1a;
+      --muted: #6e5a54;
+      --wine: #7a2234;
+      --gold: #b88428;
+      --accent: #007aff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      touch-action: manipulation;
+      font-family: var(--sf);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 18% 18%, #ffe7d6 0%, transparent 48%),
+        radial-gradient(circle at 82% 24%, #f7d2dc 0%, transparent 46%),
+        radial-gradient(circle at 50% 82%, #f4dfc4 0%, transparent 55%),
+        linear-gradient(145deg, #fdf3ea 0%, #f3dfd2 52%, #ebd1c5 100%);
+      background-attachment: fixed;
+      padding: 40px 14px 104px;
+      overflow-x: hidden;
+    }
+
+    /* ---------------- macOS TOP MENU BAR ---------------- */
+    .menubar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 30px;
+      z-index: 200;
+      background: rgba(255, 250, 245, 0.68);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 12.5px;
+      user-select: none;
+    }
+
+    .menu-left, .menu-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-app-name {
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .menu-item {
+      background: none;
+      border: none;
+      font: inherit;
+      color: var(--ink);
+      opacity: 0.85;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .menu-item:hover {
+      background: rgba(0, 0, 0, 0.07);
+    }
+
+    .menu-clock {
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      font-size: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .menu-hide-sm { display: none; }
+    }
+
+    /* ---------------- DESKTOP WORKSPACE & WINDOWS ---------------- */
+    .desktop {
+      max-width: 680px;
+      margin: 12px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mac-window {
+      background: var(--glass);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow:
+        0 24px 54px rgba(74, 42, 32, 0.16),
+        0 2px 8px rgba(0, 0, 0, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, opacity 0.3s ease;
+    }
+
+    .mac-window.minimized {
+      display: none;
+    }
+
+    .mac-window.focused {
+      box-shadow:
+        0 28px 64px rgba(74, 42, 32, 0.22),
+        0 0 0 1px rgba(184, 132, 40, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .titlebar {
+      height: 38px;
+      padding: 0 14px;
+      background: rgba(255, 255, 255, 0.52);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .traffic-lights {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tl {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 0.5px solid rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+    }
+    .tl-red { background: #ff5f57; }
+    .tl-yellow { background: #febc2e; }
+    .tl-green { background: #28c840; }
+
+    .win-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      opacity: 0.85;
+    }
+
+    .win-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .win-body {
+      padding: 24px 20px;
+    }
+
+    /* ---------------- WELCOME / INVITE WINDOW ---------------- */
+    .invite-hero {
+      text-align: center;
+    }
+
+    .hero-photo-pill {
+      width: 124px;
+      height: 124px;
+      border-radius: 28px;
+      overflow: hidden;
+      margin: 0 auto 14px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 14px 30px rgba(122, 34, 52, 0.18);
+    }
+
+    .hero-photo-pill img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .kicker {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .couple-names {
+      font-family: var(--serif);
+      font-size: clamp(32px, 8vw, 46px);
+      font-weight: 600;
+      color: var(--wine);
+      line-height: 1.08;
+    }
+
+    .couple-names span {
+      font-style: italic;
+      color: var(--gold);
+      font-size: 0.72em;
+    }
+
+    .parents-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .parents-row { grid-template-columns: 1fr; }
+    }
+
+    .mac-subcard {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .mac-subcard h4 {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .mac-subcard p {
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .countdown-widgets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 16px 0 18px;
+    }
+
+    .widget-tile {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(184, 132, 40, 0.25);
+      border-radius: 14px;
+      padding: 10px 4px;
+      text-align: center;
+    }
+
+    .widget-tile b {
+      display: block;
+      font-family: var(--serif);
+      font-size: 24px;
+      color: var(--wine);
+      line-height: 1.1;
+    }
+
+    .widget-tile span {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .mac-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(180deg, #8f2a3e 0%, #6e1c2c 100%);
+      color: #fffaf2;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(122, 34, 52, 0.22);
+      transition: transform 0.18s ease;
+    }
+
+    .mac-btn:active { transform: scale(0.97); }
+
+    .mac-btn-light {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    /* ---------------- EVENTS (CALENDAR LIST) ---------------- */
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .event-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .event-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .event-dot {
+      width: 10px;
+      height: 34px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .event-row h3 {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--wine);
+    }
+
+    .event-row p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .event-time-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* ---------------- PHOTOS APP GRID ---------------- */
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .photos-grid img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      transition: transform 0.25s ease;
+    }
+
+    .photos-grid img:hover {
+      transform: scale(1.03);
+    }
+
+    .photos-grid img:first-child {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
+    }
+
+    /* ---------------- MAPS APP ---------------- */
+    .maps-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    /* ---------------- RSVP APP ---------------- */
+    .mac-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mac-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background: rgba(255, 255, 255, 0.86);
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .mac-input:focus {
+      border-color: var(--wine);
+    }
+
+    /* ---------------- macOS DOCK ---------------- */
+    .dock-wrap {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 250;
+      padding: 8px 12px;
+      border-radius: 22px;
+      background: rgba(255, 250, 246, 0.74);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 18px 40px rgba(60, 32, 24, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 20px);
+    }
+
+    .dock-item {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(160deg, #ffffff 0%, #f5e5d8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dock-item:hover {
+      transform: translateY(-6px) scale(1.12);
+    }
+
+    .dock-item.active::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    /* Lightbox */
+    #mac-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: rgba(30, 18, 16, 0.72);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #mac-lightbox.open { display: flex; }
+    #mac-lightbox img {
+      max-width: 92vw;
+      max-height: 78dvh;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+    }
+
+    #toast {
+      position: fixed;
+      top: 42px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(44, 30, 26, 0.92);
+      color: #fffaf2;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 500;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <audio id="bg-music" loop preload="auto">
+    <source src="audio/music1.mpeg" type="audio/mpeg" />
+  </audio>
+
+  <!-- macOS Menu Bar -->
+  <header class="menubar">
+    <div class="menu-left">
+      <span aria-hidden="true">💍</span>
+      <span class="menu-app-name">Sushant &amp; Ankita</span>
+      <button class="menu-item menu-hide-sm" onclick="focusWin('win-invite')">Invite</button>
+      <button class="menu-item menu-hide-sm" onclick="focusWin('win-events')">Events</button>
+      <button class="menu-item menu-hide-sm" onclick="focusWin('win-photos')">Photos</button>
+      <button class="menu-item menu-hide-sm" onclick="focusWin('win-maps')">Venue</button>
+    </div>
+    <div class="menu-right">
+      <button class="menu-item" id="menu-music-btn" type="button">♪ Music</button>
+      <span class="menu-clock" id="menu-clock">27 Dec · 5:22 PM</span>
+    </div>
+  </header>
+
+  <main class="desktop">
+    <!-- 1. Invite Window -->
+    <section class="mac-window focused" id="win-invite">
+      <div class="titlebar">
+        <div class="traffic-lights">
+          <button class="tl tl-red" onclick="minWin('win-invite')" aria-label="Close"></button>
+          <button class="tl tl-yellow" onclick="minWin('win-invite')" aria-label="Minimize"></button>
+          <button class="tl tl-green" onclick="focusWin('win-invite')" aria-label="Zoom"></button>
+        </div>
+        <div class="win-title">Wedding_Invitation.app</div>
+        <div class="win-badge">27 · 12 · 2026</div>
+      </div>
+      <div class="win-body invite-hero">
+        <div class="hero-photo-pill">
+          <img src="photos/photo1.webp" alt="Sushant and Ankita" />
+        </div>
+        <div class="kicker">Together with their families</div>
+        <h1 class="couple-names">Sushant <span>&amp;</span> Ankita</h1>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:8px;">
+          Sunday, 27 December 2026 · Muhurat at <strong>5:22 PM</strong><br />
+          Aher Garden, Chinchwad, Pune
+        </p>
+
+        <div class="parents-row">
+          <div class="mac-subcard">
+            <h4>Groom's Parents</h4>
+            <p>Santram Sonnar &amp; Joshana Sonnar</p>
+          </div>
+          <div class="mac-subcard">
+            <h4>Bride's Parents</h4>
+            <p>Devidas Devkate &amp; Nirmala Devkate</p>
+          </div>
+        </div>
+
+        <div class="countdown-widgets">
+          <div class="widget-tile"><b id="cd-d">00</b><span>Days</span></div>
+          <div class="widget-tile"><b id="cd-h">00</b><span>Hrs</span></div>
+          <div class="widget-tile"><b id="cd-m">00</b><span>Min</span></div>
+          <div class="widget-tile"><b id="cd-s">00</b><span>Sec</span></div>
+        </div>
+
+        <button class="mac-btn" id="cal-btn" type="button">📅 Add All Events to Calendar</button>
+      </div>
+    </section>
+
+    <!-- 2. Celebrations Window -->
+    <section class="mac-window" id="win-events">
+      <div class="titlebar">
+        <div class="traffic-lights">
+          <button class="tl tl-red" onclick="minWin('win-events')" aria-label="Close"></button>
+          <button class="tl tl-yellow" onclick="minWin('win-events')" aria-label="Minimize"></button>
+          <button class="tl tl-green" onclick="focusWin('win-events')" aria-label="Zoom"></button>
+        </div>
+        <div class="win-title">Calendar — Celebrations</div>
+        <div class="win-badge">3 Events</div>
+      </div>
+      <div class="win-body">
+        <div class="event-list">
+          <div class="event-row">
+            <div class="event-left">
+              <span class="event-dot" style="background:#d4a135;"></span>
+              <div>
+                <h3>Engagement</h3>
+                <p>Aher Boutique Hall, Aher Garden</p>
+              </div>
+            </div>
+            <span class="event-time-pill">27 Dec · 11:00 AM</span>
+          </div>
+          <div class="event-row">
+            <div class="event-left">
+              <span class="event-dot" style="background:#f4b942;"></span>
+              <div>
+                <h3>Haldi</h3>
+                <p>Aher Boutique Hall, Aher Garden</p>
+              </div>
+            </div>
+            <span class="event-time-pill">27 Dec · 2:32 PM</span>
+          </div>
+          <div class="event-row">
+            <div class="event-left">
+              <span class="event-dot" style="background:#7a2234;"></span>
+              <div>
+                <h3>Wedding (Muhurat)</h3>
+                <p>Aher Boutique Hall, Aher Garden</p>
+              </div>
+            </div>
+            <span class="event-time-pill">27 Dec · 5:22 PM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Photos Window -->
+    <section class="mac-window" id="win-photos">
+      <div class="titlebar">
+        <div class="traffic-lights">
+          <button class="tl tl-red" onclick="minWin('win-photos')" aria-label="Close"></button>
+          <button class="tl tl-yellow" onclick="minWin('win-photos')" aria-label="Minimize"></button>
+          <button class="tl tl-green" onclick="focusWin('win-photos')" aria-label="Zoom"></button>
+        </div>
+        <div class="win-title">Photos — Our Story</div>
+        <div class="win-badge">5 Memories</div>
+      </div>
+      <div class="win-body">
+        <div class="photos-grid">
+          <img src="photos/photo1.webp" alt="Sushant and Ankita 1" onclick="openLb(this.src)" />
+          <img src="photos/photo2.webp" alt="Sushant and Ankita 2" onclick="openLb(this.src)" />
+          <img src="photos/photo3.webp" alt="Sushant and Ankita 3" onclick="openLb(this.src)" />
+          <img src="photos/photo4.webp" alt="Sushant and Ankita 4" onclick="openLb(this.src)" />
+          <img src="photos/photo5.webp" alt="Sushant and Ankita 5" onclick="openLb(this.src)" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Maps Window -->
+    <section class="mac-window" id="win-maps">
+      <div class="titlebar">
+        <div class="traffic-lights">
+          <button class="tl tl-red" onclick="minWin('win-maps')" aria-label="Close"></button>
+          <button class="tl tl-yellow" onclick="minWin('win-maps')" aria-label="Minimize"></button>
+          <button class="tl tl-green" onclick="focusWin('win-maps')" aria-label="Zoom"></button>
+        </div>
+        <div class="win-title">Maps — Venue</div>
+        <div class="win-badge">Pune</div>
+      </div>
+      <div class="win-body" style="text-align:center;">
+        <h3 style="font-family:var(--serif);font-size:24px;color:var(--wine);margin-bottom:6px;">Aher Garden</h3>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.55;max-width:360px;margin:0 auto;">
+          Aher Boutique Hall, Walhekarwadi, Chinchwad, Pune 411033
+        </p>
+        <div class="maps-actions">
+          <a class="mac-btn" href="https://maps.app.goo.gl/ZywfxQpe42gLpZCR8" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+          <button class="mac-btn mac-btn-light" id="copy-addr-btn" type="button">Copy Address</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RSVP Window -->
+    <section class="mac-window" id="win-rsvp">
+      <div class="titlebar">
+        <div class="traffic-lights">
+          <button class="tl tl-red" onclick="minWin('win-rsvp')" aria-label="Close"></button>
+          <button class="tl tl-yellow" onclick="minWin('win-rsvp')" aria-label="Minimize"></button>
+          <button class="tl tl-green" onclick="focusWin('win-rsvp')" aria-label="Zoom"></button>
+        </div>
+        <div class="win-title">RSVP.app</div>
+        <div class="win-badge">Kindly Reply</div>
+      </div>
+      <div class="win-body">
+        <form class="mac-form" id="rsvp-form">
+          <input class="mac-input" type="text" name="name" placeholder="Your full name" required />
+          <select class="mac-input" name="attendance">
+            <option value="Joyfully attending">Joyfully attending</option>
+            <option value="Sorry, can't attend">Sorry, can't attend</option>
+          </select>
+          <input class="mac-input" type="number" name="guests" min="1" max="10" value="1" placeholder="Number of guests" />
+          <textarea class="mac-input" name="note" rows="2" placeholder="A little note for Sushant & Ankita (optional)"></textarea>
+          <button class="mac-btn" type="submit">Send RSVP ✨</button>
+        </form>
+        <p id="rsvp-msg" style="display:none;text-align:center;font-family:var(--serif);font-size:18px;color:var(--wine);padding:10px 0;">
+          Thank you! Your RSVP has been received. ♡
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- macOS Floating Dock -->
+  <nav class="dock-wrap" aria-label="Invitation Dock">
+    <button class="dock-item active" onclick="focusWin('win-invite')" title="Invite" aria-label="Open Invite">💌</button>
+    <button class="dock-item" onclick="focusWin('win-events')" title="Events" aria-label="Open Events">📅</button>
+    <button class="dock-item" onclick="focusWin('win-photos')" title="Photos" aria-label="Open Photos">🖼️</button>
+    <button class="dock-item" onclick="focusWin('win-maps')" title="Venue" aria-label="Open Venue">📍</button>
+    <button class="dock-item" onclick="focusWin('win-rsvp')" title="RSVP" aria-label="Open RSVP">✉️</button>
+    <button class="dock-item" id="dock-music-btn" title="Music" aria-label="Toggle Music">🎵</button>
+  </nav>
+
+  <div id="mac-lightbox" onclick="this.classList.remove('open')">
+    <img id="lb-img" src="" alt="Preview" />
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    function focusWin(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("minimized");
+      document.querySelectorAll(".mac-window").forEach((w) => w.classList.remove("focused"));
+      el.classList.add("focused");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function minWin(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("minimized");
+    }
+
+    function openLb(src) {
+      document.getElementById("lb-img").src = src;
+      document.getElementById("mac-lightbox").classList.add("open");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    /* Music Toggle */
+    const audio = document.getElementById("bg-music");
+    let playing = false;
+    function toggleMusic() {
+      if (!playing) {
+        audio.volume = 0.45;
+        audio.play().then(() => {
+          playing = true;
+          document.getElementById("menu-music-btn").textContent = "🔊 Playing";
+          showToast("Wedding music playing");
+        }).catch(() => showToast("Tap again to play music"));
+      } else {
+        audio.pause();
+        playing = false;
+        document.getElementById("menu-music-btn").textContent = "♪ Music";
+      }
+    }
+    document.getElementById("menu-music-btn").addEventListener("click", toggleMusic);
+    document.getElementById("dock-music-btn").addEventListener("click", toggleMusic);
+
+    /* Countdown */
+    const target = new Date("2026-12-27T17:22:00+05:30").getTime();
+    function tick() {
+      const d = Math.max(0, target - Date.now());
+      document.getElementById("cd-d").textContent = String(Math.floor(d / 86400000)).padStart(2, "0");
+      document.getElementById("cd-h").textContent = String(Math.floor((d % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("cd-m").textContent = String(Math.floor((d % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("cd-s").textContent = String(Math.floor((d % 60000) / 1000)).padStart(2, "0");
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    /* Copy Address */
+    document.getElementById("copy-addr-btn").addEventListener("click", () => {
+      navigator.clipboard?.writeText("Aher Garden, Aher Boutique Hall, Walhekarwadi, Chinchwad, Pune 411033")
+        .then(() => showToast("Venue address copied!"), () => showToast("Use Open in Google Maps"));
+    });
+
+    /* Calendar (.ics) */
+    document.getElementById("cal-btn").addEventListener("click", () => {
+      const ics = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT",
+        "DTSTART:20261227T115200Z", "DTEND:20261227T140000Z",
+        "SUMMARY:Sushant & Ankita Wedding (Muhurat 5:22 PM)",
+        "LOCATION:Aher Garden, Aher Boutique Hall, Walhekarwadi, Chinchwad, Pune 411033",
+        "END:VEVENT", "END:VCALENDAR"
+      ].join("\r\n");
+      const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sushant-ankita-wedding.ics";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Calendar invite downloaded");
+    });
+
+    /* RSVP */
+    document.getElementById("rsvp-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      e.target.style.display = "none";
+      document.getElementById("rsvp-msg").style.display = "block";
+      showToast("RSVP received! ♡");
+    });
+
+    /* Disable double-tap & pinch zoom */
+    (function () {
+      let lastTouchEnd = 0;
+      document.addEventListener("touchend", (e) => {
+        if (e.target.closest("button, a, input, select, textarea")) return;
+        const now = Date.now();
+        if (now - lastTouchEnd <= 300) e.preventDefault();
+        lastTouchEnd = now;
+      }, { passive: false });
+      document.addEventListener("dblclick", (e) => e.preventDefault(), { passive: false });
+      document.addEventListener("gesturestart", (e) => e.preventDefault());
+    })();
+  </script>
+</body>
+</html>
