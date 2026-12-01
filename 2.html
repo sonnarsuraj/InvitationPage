@@ -6,6 +6,15 @@
   <title>Sushant &amp; Ankita — Wedding Invitation</title>
   <meta name="description" content="Together with their families, Sushant &amp; Ankita invite you to celebrate their wedding on Sunday, 27 December 2026 at Aher Garden, Pune." />
   <meta name="theme-color" content="#6e1f2f" />
+  <!-- Link preview (WhatsApp / Facebook / iMessage). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sushant &amp; Ankita — Wedding Invitation">
+  <meta property="og:description" content="Together with their families, Sushant &amp; Ankita invite you to celebrate their wedding on Sunday, 27 December 2026 at Aher Garden, Pune.">
+  <meta property="og:url" content="https://sushantankita.vercel.app/2">
+  <meta property="og:image" content="https://sushantankita.vercel.app/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1527,9 +1536,9 @@
 </head>
 <body class="locked">
 
-  <!-- Background Audio (put your song.mp3 next to index.html) -->
-  <audio id="bg-music" loop preload="auto">
-    <source src="song.mp3" type="audio/mpeg" />
+  <!-- Background Audio -->
+  <audio id="bg-music" loop preload="none">
+    <source src="audio/music1.mpeg" type="audio/mpeg" />
   </audio>
 
   <!-- 1. OPENING OVERLAY: LOADER + 3D VELVET BOOK -->
@@ -1640,7 +1649,7 @@
           <div class="amp-symbol">&amp;</div>
 
           <h2 class="typed-name" id="bride-name">Ankita</h2>
-          <p class="parent-line">Ankita Devidas Devkate<br />Daughter of Devidas &amp; Avida</p>
+          <p class="parent-line">Ankita Devidas Devkate<br />Daughter of Devidas &amp; Nirmala</p>
 
           <div class="ornament-divider" aria-hidden="true">
             <svg width="10" height="10" viewBox="0 0 10 10"><polygon points="5,0 10,5 5,10 0,5" fill="#d4af37"/></svg>
@@ -1674,7 +1683,7 @@
               <div class="scroll-month-year">December 2026</div>
               <p class="scroll-muhurat">
                 Muhurat &amp; Pheras at <strong>05:22 PM</strong><br />
-                Aher Garden, Nigdi, Pune
+                Aher Garden, Chinchwad, Pune
               </p>
             </div>
           </div>
@@ -1765,7 +1774,7 @@
         <p class="reception-details">
           <strong>Sunday, 27 December 2026</strong><br />
           7:30 PM onwards · Dinner &amp; Celebrations<br />
-          Aher Garden, Nigdi, Pune
+          Aher Garden, Chinchwad, Pune
         </p>
         <div class="reception-dress">Dress Code: Festive &amp; Ethnic</div>
       </div>
@@ -1811,7 +1820,7 @@
 
         <div class="venue-name">Aher Garden</div>
         <p class="venue-address" id="venue-address-text">
-          Aher Garden, Atharv Park Society, Chinchwad, Aher Estate Rd, Walhekarwadi, Sector No. 30, Nigdi, Pune, Maharashtra 411033
+          Aher Garden, Aher Boutique Hall, Walhekarwadi, Chinchwad, Pune 411033
         </p>
 
         <div class="location-actions">
@@ -1871,6 +1880,11 @@
        EASY CUSTOMIZATION CONFIG — Update functions, photos, and captions here
        ========================================================================= */
     const EVENT_SVGS = {
+      engagement: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="22" r="8" fill="none" stroke="#d4af37" stroke-width="2.4"/>
+        <circle cx="18" cy="22" r="8" fill="none" stroke="#a67c1e" stroke-width="0.8"/>
+        <path d="M14 11l4-4 4 4-4 4z" fill="#f0d78c" stroke="#6e1f2f" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>`,
       haldi: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none">
         <ellipse cx="18" cy="24" rx="13" ry="5" fill="#f0d78c" stroke="#a67c1e" stroke-width="1.3"/>
         <ellipse cx="18" cy="22" rx="9" ry="3.2" fill="#f3c623"/>
@@ -1899,39 +1913,30 @@
       groomFirst: "Sushant",
       brideFirst: "Ankita",
       weddingDateISO: "2026-12-27T17:22:00+05:30",
-      venueAddress: "Aher Garden, Atharv Park Society, Chinchwad, Aher Estate Rd, Walhekarwadi, Sector No. 30, Nigdi, Pune, Maharashtra 411033",
+      venueAddress: "Aher Garden, Aher Boutique Hall, Walhekarwadi, Chinchwad, Pune 411033",
       events: [
         {
-          name: "Haldi",
-          when: "Sat, 26 Dec · 10:00 AM",
-          place: "Aher Garden Lawn, Nigdi, Pune",
+          name: "Engagement Ceremony",
+          when: "Sun, 27 Dec · 11:00 AM",
+          place: "Aher Boutique Hall, Aher Garden",
+          dress: "Traditional Attire",
+          swatch: "#d4af37",
+          svg: EVENT_SVGS.engagement,
+          sceneBg: "linear-gradient(135deg, #fdf3d7, #e9c46a)"
+        },
+        {
+          name: "Haldi Ceremony",
+          when: "Sun, 27 Dec · 02:32 PM",
+          place: "Aher Boutique Hall, Aher Garden",
           dress: "Wear Yellow",
           swatch: "#f3c623",
           svg: EVENT_SVGS.haldi,
           sceneBg: "linear-gradient(135deg, #fff3c4, #f7cf52)"
         },
         {
-          name: "Mehendi",
-          when: "Sat, 26 Dec · 03:00 PM",
-          place: "The Courtyard, Aher Garden",
-          dress: "Wear Green",
-          swatch: "#3b8d57",
-          svg: EVENT_SVGS.mehendi,
-          sceneBg: "linear-gradient(135deg, #daf4e3, #7fc094)"
-        },
-        {
-          name: "Sangeet",
-          when: "Sat, 26 Dec · 07:30 PM",
-          place: "Grand Hall, Aher Garden",
-          dress: "Indo-Western",
-          swatch: "#9d4edd",
-          svg: EVENT_SVGS.sangeet,
-          sceneBg: "linear-gradient(135deg, #f3daf9, #c084e0)"
-        },
-        {
-          name: "Baraat & Pheras",
+          name: "Wedding Ceremony",
           when: "Sun, 27 Dec · 05:22 PM",
-          place: "The Mandap, Aher Garden, Pune",
+          place: "Aher Boutique Hall, Aher Garden",
           dress: "Festive Red & Gold",
           swatch: "#9e1c2f",
           svg: EVENT_SVGS.pheras,
@@ -1939,11 +1944,11 @@
         }
       ],
       photos: [
-        { src: "photos/photo1.jpg", caption: "Two souls, one timeless journey" },
-        { src: "photos/photo2.jpg", caption: "Every smile leads back to you" },
-        { src: "photos/photo3.jpg", caption: "A promise written in the stars" },
-        { src: "photos/photo4.jpg", caption: "Counting down to forever" },
-        { src: "photos/photo5.jpg", caption: "Laughter, love & blessings" }
+        { src: "photos/photo1.webp", caption: "Two souls, one timeless journey" },
+        { src: "photos/photo2.webp", caption: "Every smile leads back to you" },
+        { src: "photos/photo3.webp", caption: "A promise written in the stars" },
+        { src: "photos/photo4.webp", caption: "Counting down to forever" },
+        { src: "photos/photo5.webp", caption: "Laughter, love & blessings" }
       ]
     };
 
@@ -2272,6 +2277,8 @@
         "VERSION:2.0",
         "PRODID:-//Sushant & Ankita Wedding//EN",
         "BEGIN:VEVENT",
+        "UID:sushant-ankita-wedding-20261227@invitation",
+        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")}`,
         "DTSTART:20261227T115200Z",
         "DTEND:20261227T173000Z",
         "SUMMARY:Sushant & Ankita Wedding",

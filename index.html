@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="A beautiful digital wedding invitation.">
+<meta name="description" content="Together with their families, Sushant &amp; Ankita invite you to celebrate their wedding on Sunday, 27 December 2026 at Aher Garden, Pune.">
+<!-- Link preview (WhatsApp / Facebook / iMessage). -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sushant &amp; Ankita — Wedding Invitation">
+<meta property="og:description" content="Together with their families, Sushant &amp; Ankita invite you to celebrate their wedding on Sunday, 27 December 2026 at Aher Garden, Pune.">
+<meta property="og:url" content="https://sushantankita.vercel.app/">
+<meta property="og:image" content="https://sushantankita.vercel.app/assets/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Sushant & Ankita — Wedding Invitation</title>
 
 <noscript>
@@ -1019,7 +1028,7 @@ textarea{
     inset:0;
 
     background-image:
-        url("assets/card.png");
+        url("assets/card.webp");
 
     background-position:center;
     background-size:100% 100%;
@@ -1427,7 +1436,7 @@ textarea{
     background-color:#e9d9c9;
 
     background-image:
-        url("assets/venue.png");
+        url("assets/venue.webp");
 
     background-size:cover;
 
@@ -3324,7 +3333,7 @@ button {
 <section class="intro" id="intro">
 
     <img
-        src="assets/skybg.png"
+        src="assets/skybg.webp"
         class="intro-sky"
         alt=""
         aria-hidden="true"
@@ -3350,7 +3359,7 @@ button {
 
     <div class="intro-temple-wrap">
         <img
-            src="assets/templeimg.png"
+            src="assets/templeimg.webp"
             class="intro-temple"
             id="introTemple"
             alt=""
@@ -3383,21 +3392,21 @@ button {
     <div class="hero-parallax">
 
         <img
-            src="assets/bg1.png"
+            src="assets/bg1.webp"
             class="hero-layer hero-bg"
             alt=""
             aria-hidden="true"
         >
 
         <img
-            src="assets/coupleimg.png"
+            src="assets/coupleimg.webp"
             class="hero-layer hero-couple"
             alt=""
             aria-hidden="true"
         >
 
         <img
-            src="assets/foregroundflower.png"
+            src="assets/foregroundflower.webp"
             class="hero-layer hero-flowers"
             alt=""
             aria-hidden="true"
@@ -3517,7 +3526,7 @@ button {
 
                     <div class="parent-name">
                         <strong>Mother</strong>
-                        Avida Devkate
+                        Nirmala Devkate
                     </div>
 
                 </div>
@@ -3576,8 +3585,8 @@ button {
                     </h3>
 
                     <div class="event-date">
-                        <span class="event-day">26 December</span>
-                        <span class="event-time">7:00 PM</span>
+                        <span class="event-day">27 December</span>
+                        <span class="event-time">11:00 AM</span>
                     </div>
 
                 </div>
@@ -3596,8 +3605,8 @@ button {
                     </h3>
 
                     <div class="event-date">
-                        <span class="event-day">26 December</span>
-                        <span class="event-time">10:30 AM</span>
+                        <span class="event-day">27 December</span>
+                        <span class="event-time">2:32 PM</span>
                     </div>
 
                 </div>
@@ -3688,7 +3697,7 @@ button {
                         Address
                     </strong>
 
-                    Atharv Park Society, Chinchwad, Aher Estate Rd, Walhekarwadi, Sector No. 30, Nigdi, Pune, Maharashtra 411033
+                    Aher Boutique Hall, Walhekarwadi, Chinchwad, Pune 411033
 
                 </div>
 
@@ -3843,28 +3852,28 @@ button {
 
                 <div class="gallery-slide active">
                     <img
-                        src="assets/hinducouple1.png"
+                        src="assets/hinducouple1.webp"
                         alt="Sushant and Ankita"
                     >
                 </div>
 
                 <div class="gallery-slide">
                     <img
-                        src="assets/hinducouple2.png"
+                        src="assets/hinducouple2.webp"
                         alt="Wedding floral scene"
                     >
                 </div>
 
                 <div class="gallery-slide">
                     <img
-                        src="assets/hinucouple3.png"
+                        src="assets/hinucouple3.webp"
                         alt="Wedding venue"
                     >
                 </div>
 
                 <div class="gallery-slide">
                     <img
-                        src="assets/hinducouple4.png"
+                        src="assets/hinducouple4.webp"
                         alt="Floral wedding card"
                     >
                 </div>
@@ -4621,6 +4630,65 @@ button {
     updateTarget();
 
 
+    /* ---------------------------------------------------------
+       KEEP THE COUPLE BELOW THE TEXT (phones / small tablets)
+       The couple is centred at a % of the hero while the text
+       block grows with the screen width, so on some phones the
+       sub-copy landed on their faces. Measure both and move the
+       couple down — or shrink it if moving would crop too much —
+       so the heads always start below the text.
+    --------------------------------------------------------- */
+
+    const textInner   = text.querySelector(".hero-content-inner") || text;
+    const HEAD_TOP    = 0.326;  /* first opaque row of coupleimg.png (626 / 1920) */
+    const TEXT_GAP    = 14;     /* px between the text and the heads */
+    const MAX_BOTTOM  = 1.04;   /* feet may run at most 4% below the hero */
+    const fitQuery    = window.matchMedia("(max-width: 900px), (max-height: 500px)");
+
+    function fitCouple(){
+
+        couple.style.top    = "";
+        couple.style.height = "";
+
+        if(!fitQuery.matches){ return; }
+
+        const heroH = hero.clientHeight;
+        if(!heroH){ return; }
+
+        /* layout positions — CSS transforms are ignored by offset* */
+        const textBottom =
+            text.offsetTop + textInner.offsetTop + textInner.offsetHeight + TEXT_GAP;
+
+        let h       = couple.offsetHeight;
+        let centerY = parseFloat(getComputedStyle(couple).top);
+        const headY = centerY - h / 2 + HEAD_TOP * h;
+
+        if(headY >= textBottom){ return; }
+
+        centerY += textBottom - headY;
+
+        /* pushing down would crop too much of the couple: shrink instead */
+        const maxBottom = heroH * MAX_BOTTOM;
+        if(centerY + h / 2 > maxBottom){
+            /* never shrink below 60% of the hero (landscape phones, where
+               the text alone fills the screen) — scrolling reveals them */
+            h       = Math.max(heroH * 0.6, (maxBottom - textBottom) / (1 - HEAD_TOP));
+            centerY = textBottom - HEAD_TOP * h + h / 2;
+            couple.style.height = h.toFixed(1) + "px";
+        }
+
+        couple.style.top = centerY.toFixed(1) + "px";
+    }
+
+    fitCouple();
+    window.addEventListener("resize", fitCouple, { passive: true });
+    window.addEventListener("orientationchange", fitCouple);
+    window.addEventListener("load", fitCouple);
+    if(document.fonts && document.fonts.ready){
+        document.fonts.ready.then(fitCouple);
+    }
+
+
     function easeOutCubic(t){
         return 1 - Math.pow(1 - t, 3);
     }
@@ -4981,14 +5049,69 @@ document
 const rsvpForm    = document.getElementById("rsvpForm");
 const rsvpMessage = document.getElementById("rsvpMsg");
 
+/*
+   Where RSVPs are sent.
+   — RSVP_ENDPOINT: a Google Apps Script web-app URL (or Formspree etc.)
+     to collect responses in a sheet / inbox.
+   — RSVP_WHATSAPP: host's number with country code, digits only
+     (e.g. "919876543210") so the WhatsApp fallback opens that chat directly.
+   If no endpoint is set (or it fails), the RSVP opens in WhatsApp
+   pre-filled, so a guest's response is never silently lost.
+*/
+const RSVP_ENDPOINT = "";
+const RSVP_WHATSAPP = "";
+
 if(rsvpForm && rsvpMessage){
 
-    rsvpForm.addEventListener("submit", function(event){
+    const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+
+    function openRsvpWhatsApp(data){
+        const lines = [
+            "RSVP — Sushant & Ankita's Wedding (27 Dec 2026)",
+            "Name: " + (data.get("name") || ""),
+            "Attendance: " + (data.get("attendance") || "")
+        ];
+        if(data.get("guests"))  { lines.push("Guests: " + data.get("guests")); }
+        if(data.get("email"))   { lines.push("Email: " + data.get("email")); }
+        if(data.get("message")) { lines.push("Note: " + data.get("message")); }
+
+        window.open(
+            "https://wa.me/" + RSVP_WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n")),
+            "_blank",
+            "noopener"
+        );
+    }
+
+    rsvpForm.addEventListener("submit", async function(event){
 
         event.preventDefault();
 
+        const data = new FormData(rsvpForm);
+        rsvpMessage.style.display = "none";
+        if(submitBtn){ submitBtn.disabled = true; }
+
+        let sent = false;
+
+        if(RSVP_ENDPOINT){
+            try{
+                const res = await fetch(RSVP_ENDPOINT, { method: "POST", body: data });
+                sent = res.ok;
+            }catch(err){
+                sent = false;
+            }
+        }
+
+        if(!sent){
+            openRsvpWhatsApp(data);
+        }
+
+        if(submitBtn){ submitBtn.disabled = false; }
+
         rsvpForm.reset();
 
+        rsvpMessage.textContent = sent
+            ? "Thank you! Your RSVP has been received. ♡"
+            : "Thank you! Please tap send in WhatsApp to confirm your RSVP. ♡";
         rsvpMessage.style.display = "block";
     });
 }
