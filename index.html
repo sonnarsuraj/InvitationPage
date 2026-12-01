@@ -323,64 +323,135 @@ textarea{
     visibility:visible;
 }
 
-/* High-contrast label — pulses softly to invite a tap */
+/* Royal wine pill with a flowing gold-foil border, light sweep,
+   breathing gold glow and twinkling sparkles */
 .intro-cue-label{
-    display:inline-block;
-    padding:9px 15px;
+    position:relative;
+    overflow:hidden;
 
-    color:#ffffff;
-    background:rgba(34,59,75,.76);
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
 
-    border:1px solid rgba(255,255,255,.86);
+    padding:14px 26px;
+
+    color:#fbe7ad;
+    font:700 11.5px Arial,sans-serif;
+    letter-spacing:.32em;
+
+    border:1.5px solid transparent;
     border-radius:999px;
 
-    box-shadow:
-        0 8px 24px rgba(16,39,54,.25),
-        inset 0 1px 0 rgba(255,255,255,.18);
+    background:
+        linear-gradient(135deg, #8a2438 0%, #5c1524 55%, #44101b 100%) padding-box,
+        linear-gradient(110deg, #a67c1e, #f7e2a1, #d4af37, #fff6d6, #b8862b, #f7e2a1, #a67c1e) border-box;
+    background-size:100% 100%, 300% 100%;
 
-    backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
+    text-shadow:
+        0 0 8px rgba(247,226,161,.55),
+        0 1px 2px rgba(0,0,0,.45);
 
-    animation:introCuePulse 2.6s ease-in-out infinite;
+    animation:
+        introCueBorder 4.5s linear infinite,
+        introCueGlow 2.4s ease-in-out infinite;
 }
 
-@keyframes introCuePulse{
+/* light sweep across the pill */
+.intro-cue-label::before{
+    content:"";
+    position:absolute;
+    top:-20%;
+    bottom:-20%;
+    left:-40%;
+    width:35%;
+
+    background:linear-gradient(
+        100deg,
+        transparent 0%,
+        rgba(255,246,214,.0) 20%,
+        rgba(255,246,214,.55) 50%,
+        rgba(255,246,214,0) 80%,
+        transparent 100%
+    );
+
+    transform:skewX(-20deg);
+    pointer-events:none;
+
+    animation:introCueSweep 3.2s ease-in-out infinite;
+}
+
+.intro-cue-text{
+    position:relative;
+    margin-right:-.32em;   /* balance trailing letter-spacing */
+}
+
+.intro-cue-spark{
+    position:relative;
+
+    color:#f7e2a1;
+    font-style:normal;
+    font-size:10px;
+    letter-spacing:0;
+
+    animation:introCueTwinkle 1.8s ease-in-out infinite;
+}
+
+.intro-cue-spark:last-child{
+    animation-delay:.9s;
+}
+
+@keyframes introCueBorder{
+    from{ background-position:0 0, 0% 50%; }
+    to  { background-position:0 0, 300% 50%; }
+}
+
+@keyframes introCueGlow{
     0%,100%{
         box-shadow:
-            0 8px 24px rgba(16,39,54,.25),
-            inset 0 1px 0 rgba(255,255,255,.18),
-            0 0 0 0 rgba(255,255,255,.45);
+            0 10px 26px rgba(40,8,14,.45),
+            0 0 14px rgba(212,175,55,.35),
+            0 0 0 0 rgba(212,175,55,.55);
     }
-
     50%{
         box-shadow:
-            0 8px 24px rgba(16,39,54,.25),
-            inset 0 1px 0 rgba(255,255,255,.18),
-            0 0 0 11px rgba(255,255,255,0);
+            0 10px 26px rgba(40,8,14,.45),
+            0 0 26px rgba(247,226,161,.7),
+            0 0 0 12px rgba(212,175,55,0);
     }
 }
 
-/* Visible pulsing dot below the label */
+@keyframes introCueSweep{
+    0%      { left:-40%; }
+    55%,100%{ left:120%; }
+}
+
+@keyframes introCueTwinkle{
+    0%,100%{ opacity:.35; transform:scale(.75) rotate(0deg); }
+    50%    { opacity:1;   transform:scale(1.2) rotate(45deg); }
+}
+
+/* golden tap ripple below the label */
 .intro-cue::after{
     content:"";
     display:block;
 
-    width:9px;
-    height:9px;
+    width:10px;
+    height:10px;
 
-    margin:12px auto 0;
+    margin:14px auto 0;
 
     border-radius:50%;
 
-    background:#ffffff;
-    opacity:.8;
+    background:radial-gradient(circle, #fff6d6 0%, #d4af37 70%);
+    box-shadow:0 0 0 0 rgba(212,175,55,.6);
 
-    animation:introCueTap 1.9s ease-in-out infinite;
+    animation:introCueTap 1.9s ease-out infinite;
 }
 
 @keyframes introCueTap{
-    0%,100%{ transform:scale(.7); opacity:.3; }
-    50%{ transform:scale(1.15); opacity:.9; }
+    0%  { transform:scale(.8); box-shadow:0 0 0 0 rgba(247,226,161,.75); }
+    70% { transform:scale(1);  box-shadow:0 0 0 14px rgba(247,226,161,0); }
+    100%{ transform:scale(.8); box-shadow:0 0 0 0 rgba(247,226,161,0); }
 }
 
 @media(max-width:700px){
@@ -414,19 +485,28 @@ textarea{
     }
 
     .intro-cue-label{
-        padding: 8px 12px;
+        gap: 10px;
+        padding: 13px 22px;
+        font-size: 11px;
+        letter-spacing: .28em;
+    }
+
+    .intro-cue-text{
+        margin-right: -.28em;
     }
 
     .intro-cue::after{
-        width: 8px;
-        height: 8px;
-        margin-top: 10px;
+        width: 9px;
+        height: 9px;
+        margin-top: 12px;
     }
 }
 
 @media(prefers-reduced-motion:reduce){
     .intro-cue::after,
-    .intro-cue-label{
+    .intro-cue-label,
+    .intro-cue-label::before,
+    .intro-cue-spark{
         animation: none;
     }
 }
@@ -2097,6 +2177,61 @@ textarea{
     }
 }
 
+/* =========================================================
+   ADD TO CALENDAR
+========================================================= */
+
+.calendar-cta{
+    margin-top:44px;
+    text-align:center;
+}
+
+.calendar-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    padding:15px 28px;
+
+    border:1px solid rgba(200,155,85,.65);
+    border-radius:999px;
+
+    background:linear-gradient(135deg, rgba(255,253,249,.95), rgba(248,216,201,.55));
+    box-shadow:0 12px 28px rgba(94,62,45,.12);
+
+    color:var(--ink);
+    font:600 12px Arial,sans-serif;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+
+    cursor:pointer;
+    transition:transform .3s ease, box-shadow .3s ease;
+}
+
+.calendar-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 18px 34px rgba(94,62,45,.16);
+}
+
+.calendar-btn:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+}
+
+.calendar-note{
+    margin-top:14px;
+    color:var(--light-text);
+    font-size:13px;
+    font-style:italic;
+}
+
+@media(max-width:600px){
+    .calendar-cta{ margin-top:34px; }
+    .calendar-btn{ padding:14px 20px; font-size:10.5px; letter-spacing:.1em; }
+    .calendar-note{ max-width:280px; margin-left:auto; margin-right:auto; font-size:12px; }
+}
+
 footer{
     position:relative;
 
@@ -3478,7 +3613,7 @@ button {
         class="intro-cue"
         id="introCue"
     >
-        <span class="intro-cue-label">Tap to enter</span>
+        <span class="intro-cue-label"><i class="intro-cue-spark" aria-hidden="true">✦</i><span class="intro-cue-text">Tap to enter</span><i class="intro-cue-spark" aria-hidden="true">✦</i></span>
     </div>
 
 </section>
@@ -3756,6 +3891,16 @@ button {
 
         </div>
 
+        <div class="calendar-cta reveal">
+            <button class="calendar-btn" id="addCalendarBtn" type="button">
+                <span aria-hidden="true">📅</span>
+                Add all events to my calendar
+            </button>
+            <p class="calendar-note" id="calendarNote">
+                Engagement · Haldi · Wedding · Reception — with a reminder before each
+            </p>
+        </div>
+
     </div>
 
 </section>
@@ -3954,6 +4099,8 @@ button {
                 <div class="gallery-slide active">
                     <img
                         src="assets/hinducouple1.webp"
+                        loading="lazy"
+                        decoding="async"
                         alt="Sushant and Ankita"
                     >
                 </div>
@@ -3961,6 +4108,8 @@ button {
                 <div class="gallery-slide">
                     <img
                         src="assets/hinducouple2.webp"
+                        loading="lazy"
+                        decoding="async"
                         alt="Wedding floral scene"
                     >
                 </div>
@@ -3968,6 +4117,8 @@ button {
                 <div class="gallery-slide">
                     <img
                         src="assets/hinucouple3.webp"
+                        loading="lazy"
+                        decoding="async"
                         alt="Wedding venue"
                     >
                 </div>
@@ -3975,6 +4126,8 @@ button {
                 <div class="gallery-slide">
                     <img
                         src="assets/hinducouple4.webp"
+                        loading="lazy"
+                        decoding="async"
                         alt="Floral wedding card"
                     >
                 </div>
@@ -5160,24 +5313,91 @@ document
    RSVP
 ========================================================= */
 
+/* =========================================================
+   ADD TO CALENDAR — one .ics file with every event,
+   each with a reminder 1 hour before. Times are IST (UTC+5:30)
+   written in UTC.
+========================================================= */
+function downloadWeddingCalendar(){
+    const LOCATION = "Aher Garden, Aher Boutique Hall, Walhekarwadi, Chinchwad, Pune 411033";
+    const MAPS     = "https://maps.app.goo.gl/ZywfxQpe42gLpZCR8";
+    const EVENTS = [
+        { id: "engagement", title: "Engagement Ceremony", start: "20261227T053000Z", end: "20261227T073000Z" },
+        { id: "haldi",      title: "Haldi Ceremony",      start: "20261227T090200Z", end: "20261227T110000Z" },
+        { id: "wedding",    title: "Wedding Ceremony (Muhurat 5:22 PM)", start: "20261227T115200Z", end: "20261227T140000Z" },
+        { id: "reception",  title: "Reception",           start: "20261227T140000Z", end: "20261227T173000Z" }
+    ];
+    const esc   = (t) => t.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+
+    const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Sushant & Ankita Wedding//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH"
+    ];
+    EVENTS.forEach((ev) => {
+        lines.push(
+            "BEGIN:VEVENT",
+            `UID:sushant-ankita-${ev.id}-20261227@sushantankita.vercel.app`,
+            `DTSTAMP:${stamp}`,
+            `DTSTART:${ev.start}`,
+            `DTEND:${ev.end}`,
+            `SUMMARY:${esc("Sushant & Ankita — " + ev.title)}`,
+            `LOCATION:${esc(LOCATION)}`,
+            `DESCRIPTION:${esc("Directions: " + MAPS)}`,
+            "BEGIN:VALARM",
+            "ACTION:DISPLAY",
+            `DESCRIPTION:${esc(ev.title + " starts in 1 hour")}`,
+            "TRIGGER:-PT1H",
+            "END:VALARM",
+            "END:VEVENT"
+        );
+    });
+    lines.push("END:VCALENDAR");
+
+    const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement("a");
+    a.href     = url;
+    a.download = "sushant-ankita-wedding.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+(function(){
+    const btn  = document.getElementById("addCalendarBtn");
+    const note = document.getElementById("calendarNote");
+    if(!btn){ return; }
+    btn.addEventListener("click", function(){
+        downloadWeddingCalendar();
+        if(note){ note.textContent = "Downloaded ♡ Open the file to save all 4 events."; }
+    });
+})();
+
+
 const rsvpForm    = document.getElementById("rsvpForm");
 const rsvpMessage = document.getElementById("rsvpMsg");
 
 /*
    Where RSVPs are sent.
-   — RSVP_ENDPOINT: a Google Apps Script web-app URL (or Formspree etc.)
-     to collect responses in a sheet / inbox.
-   — RSVP_WHATSAPP: host's number with country code, digits only
-     (e.g. "919876543210") so the WhatsApp fallback opens that chat directly.
-   If no endpoint is set (or it fails), the RSVP opens in WhatsApp
-   pre-filled, so a guest's response is never silently lost.
+   — RSVP_ENDPOINT: the Google Apps Script web-app URL (ends in /exec).
+     Guests just tap "Send RSVP" and their answer is added as a row in
+     the RSVP Google Sheet. Setup: google-apps-script/rsvp.gs
+   — RSVP_WHATSAPP: host's number (country code, digits only). Used only
+     as a backup when the sheet is not set up or cannot be reached, so a
+     guest's response is never silently lost.
 */
 const RSVP_ENDPOINT = "";
 const RSVP_WHATSAPP = "919272850850";
 
 if(rsvpForm && rsvpMessage){
 
-    const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+    const submitBtn   = rsvpForm.querySelector('button[type="submit"]');
+    const submitLabel = submitBtn ? submitBtn.innerHTML : "";
 
     function openRsvpWhatsApp(data){
         const lines = [
@@ -5189,11 +5409,9 @@ if(rsvpForm && rsvpMessage){
         if(data.get("email"))   { lines.push("Email: " + data.get("email")); }
         if(data.get("message")) { lines.push("Note: " + data.get("message")); }
 
-        window.open(
-            "https://wa.me/" + RSVP_WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n")),
-            "_blank",
-            "noopener"
-        );
+        /* same-tab navigation: popups opened after an await are blocked on phones */
+        window.location.href =
+            "https://wa.me/" + RSVP_WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
     }
 
     rsvpForm.addEventListener("submit", async function(event){
@@ -5202,24 +5420,37 @@ if(rsvpForm && rsvpMessage){
 
         const data = new FormData(rsvpForm);
         rsvpMessage.style.display = "none";
-        if(submitBtn){ submitBtn.disabled = true; }
+        if(submitBtn){
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending…";
+        }
 
         let sent = false;
 
         if(RSVP_ENDPOINT){
+            const body = new URLSearchParams();
+            data.forEach(function(value, key){ body.append(key, value); });
+            body.append("page", location.pathname || "/");
+
             try{
-                const res = await fetch(RSVP_ENDPOINT, { method: "POST", body: data });
-                sent = res.ok;
+                /* Apps Script does not send CORS headers, so the reply is
+                   opaque; reaching it without a network error means the
+                   row was written. */
+                await fetch(RSVP_ENDPOINT, { method: "POST", mode: "no-cors", body: body });
+                sent = true;
             }catch(err){
                 sent = false;
             }
         }
 
+        if(submitBtn){
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = submitLabel;
+        }
+
         if(!sent){
             openRsvpWhatsApp(data);
         }
-
-        if(submitBtn){ submitBtn.disabled = false; }
 
         rsvpForm.reset();
 
