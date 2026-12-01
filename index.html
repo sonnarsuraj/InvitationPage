@@ -982,7 +982,7 @@ textarea{
     display:grid;
 
     grid-template-columns:
-        repeat(4,minmax(0,1fr));
+        repeat(3,minmax(0,1fr));
 
     gap:28px;
 
@@ -2321,6 +2321,12 @@ footer p{
         gap:24px;
     }
 
+    /* odd number of events: centre the last card on its own row */
+    .events-grid > .event-card:last-child:nth-child(odd){
+        grid-column:1 / -1;
+        justify-self:center;
+    }
+
     .event-card{
         width:min(100%, 420px);
         aspect-ratio:1.75 / 1;
@@ -3030,7 +3036,7 @@ footer p{
     }
 
     .events-grid{
-        grid-template-columns:repeat(4,minmax(0,1fr));
+        grid-template-columns:repeat(3,minmax(0,1fr));
         gap:24px;
         max-width:1080px;
         margin:0 auto;
@@ -3587,26 +3593,6 @@ button {
                     <div class="event-date">
                         <span class="event-day">27 December</span>
                         <span class="event-time">11:00 AM</span>
-                    </div>
-
-                </div>
-
-            </article>
-
-
-            <article class="event-card reveal tilt">
-
-                <div class="event-icon" aria-hidden="true">✿</div>
-
-                <div class="event-content">
-
-                    <h3>
-                        Haldi
-                    </h3>
-
-                    <div class="event-date">
-                        <span class="event-day">27 December</span>
-                        <span class="event-time">2:32 PM</span>
                     </div>
 
                 </div>
@@ -4640,7 +4626,7 @@ button {
     --------------------------------------------------------- */
 
     const textInner   = text.querySelector(".hero-content-inner") || text;
-    const HEAD_TOP    = 0.326;  /* first opaque row of coupleimg.png (626 / 1920) */
+    const HEAD_TOP    = 0.326;  /* first opaque row of coupleimg.webp (626 / 1920) */
     const TEXT_GAP    = 14;     /* px between the text and the heads */
     const MAX_BOTTOM  = 1.04;   /* feet may run at most 4% below the hero */
     const fitQuery    = window.matchMedia("(max-width: 900px), (max-height: 500px)");
@@ -5059,7 +5045,7 @@ const rsvpMessage = document.getElementById("rsvpMsg");
    pre-filled, so a guest's response is never silently lost.
 */
 const RSVP_ENDPOINT = "";
-const RSVP_WHATSAPP = "";
+const RSVP_WHATSAPP = "919272850850";
 
 if(rsvpForm && rsvpMessage){
 
