@@ -180,7 +180,7 @@ textarea{
 
     z-index: 4;
 
-    padding: 34px 16px 0;
+    padding: clamp(14px, 2.5svh, 30px) 16px 0;
 
     display: flex;
     justify-content: center;
@@ -195,7 +195,7 @@ textarea{
 .intro-plaque{
     position: relative;
     width: min(350px, 92vw);
-    padding: 18px 20px 16px;
+    padding: clamp(12px, 2svh, 18px) 20px clamp(10px, 1.8svh, 16px);
     border-radius: 26px;
     background: linear-gradient(170deg, rgba(255, 252, 246, 0.86) 0%, rgba(255, 244, 232, 0.76) 100%);
     backdrop-filter: blur(12px);
@@ -300,11 +300,11 @@ textarea{
     display:block;
 
     position:absolute;
-    top:0;
+    top:clamp(72px, 11svh, 115px);
     left:47%;
 
-    height:150vh;
-    height:150svh;
+    height:138vh;
+    height:138svh;
     width:auto;
 
     max-width:none;
@@ -510,12 +510,13 @@ textarea{
 @media(max-width:700px){
 
     .intro-temple{
-        height:128vh;
-        height:128svh;
+        top:clamp(64px, 10svh, 96px);
+        height:120vh;
+        height:120svh;
     }
 
     .intro-names{
-        padding: 64px 16px 0;
+        padding: clamp(14px, 2.5svh, 24px) 16px 0;
         transform: translate3d(0, 0, 55px) scale(.9542);
     }
 
