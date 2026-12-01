@@ -1862,36 +1862,7 @@
       </div>
     </section>
 
-    <!-- 6. GRAND RECEPTION -->
-    <section id="reception" class="reveal">
-      <div class="reception-card">
-        <img class="reception-flower-tl" data-rose alt="" />
-        <img class="reception-flower-br" data-rose alt="" />
-        <span class="sparkle" style="top:18%;left:16%;animation-delay:0s;"></span>
-        <span class="sparkle" style="top:24%;right:18%;animation-delay:0.8s;"></span>
-        <span class="sparkle" style="bottom:22%;left:22%;animation-delay:1.4s;"></span>
-        <span class="sparkle" style="bottom:18%;right:20%;animation-delay:0.4s;"></span>
-
-        <!-- Paithani Lotus Filigree -->
-        <svg class="paithani-lotus-top" viewBox="0 0 80 32" fill="none" aria-hidden="true">
-          <path d="M40 4 C34 14, 34 22, 40 28 C46 22, 46 14, 40 4Z" fill="#f0d78c" fill-opacity="0.85"/>
-          <path d="M36 26 C26 24, 22 16, 26 10 C32 14, 35 20, 36 26Z" fill="#d4af37" fill-opacity="0.7"/>
-          <path d="M44 26 C54 24, 58 16, 54 10 C48 14, 45 20, 44 26Z" fill="#d4af37" fill-opacity="0.7"/>
-          <path d="M10 26 Q24 22 34 27 M46 27 Q56 22 70 26" stroke="#f0d78c" stroke-width="1" stroke-linecap="round"/>
-        </svg>
-
-        <div class="reception-eyebrow">You are invited to the</div>
-        <h2 class="reception-title foil-text">Grand Reception</h2>
-        <p class="reception-details">
-          <strong>Sunday, 27 December 2026</strong><br />
-          7:30 PM onwards · Dinner &amp; Celebrations<br />
-          Aher Garden, Chinchwad, Pune
-        </p>
-        <div class="reception-dress">Dress Code: Festive &amp; Ethnic</div>
-      </div>
-    </section>
-
-    <!-- 7. LOCATION — HOW TO REACH (Parchment Route Map) -->
+    <!-- 6. LOCATION — HOW TO REACH (Parchment Route Map) -->
     <section id="location" class="reveal">
       <div class="eyebrow">Location</div>
       <h2 class="section-heading">How to Reach</h2>
@@ -2437,8 +2408,7 @@
         const EVENTS = [
             { id: "engagement", title: "Engagement Ceremony", start: "20261227T053000Z", end: "20261227T073000Z" },
             { id: "haldi",      title: "Haldi Ceremony",      start: "20261227T090200Z", end: "20261227T110000Z" },
-            { id: "wedding",    title: "Wedding Ceremony (Muhurat 5:22 PM)", start: "20261227T115200Z", end: "20261227T140000Z" },
-            { id: "reception",  title: "Reception",           start: "20261227T140000Z", end: "20261227T173000Z" }
+            { id: "wedding",    title: "Wedding Ceremony (Muhurat 5:22 PM)", start: "20261227T115200Z", end: "20261227T140000Z" }
         ];
         const esc   = (t) => t.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
         const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");

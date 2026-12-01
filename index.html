@@ -3800,7 +3800,7 @@ button {
             </h2>
 
             <p class="section-copy">
-                Four moments, one unforgettable celebration.
+                Three moments, one unforgettable celebration.
                 Come celebrate every chapter with us.
             </p>
 
@@ -3870,25 +3870,6 @@ button {
             </article>
 
 
-            <article class="event-card reveal tilt">
-
-                <div class="event-icon" aria-hidden="true">✦</div>
-
-                <div class="event-content">
-
-                    <h3>
-                        Reception
-                    </h3>
-
-                    <div class="event-date">
-                        <span class="event-day">27 December</span>
-                        <span class="event-time">7:30 PM</span>
-                    </div>
-
-                </div>
-
-            </article>
-
         </div>
 
         <div class="calendar-cta reveal">
@@ -3897,7 +3878,7 @@ button {
                 Add all events to my calendar
             </button>
             <p class="calendar-note" id="calendarNote">
-                Engagement · Haldi · Wedding · Reception — with a reminder before each
+                Engagement · Haldi · Wedding — with a reminder before each
             </p>
         </div>
 
@@ -5324,8 +5305,7 @@ function downloadWeddingCalendar(){
     const EVENTS = [
         { id: "engagement", title: "Engagement Ceremony", start: "20261227T053000Z", end: "20261227T073000Z" },
         { id: "haldi",      title: "Haldi Ceremony",      start: "20261227T090200Z", end: "20261227T110000Z" },
-        { id: "wedding",    title: "Wedding Ceremony (Muhurat 5:22 PM)", start: "20261227T115200Z", end: "20261227T140000Z" },
-        { id: "reception",  title: "Reception",           start: "20261227T140000Z", end: "20261227T173000Z" }
+        { id: "wedding",    title: "Wedding Ceremony (Muhurat 5:22 PM)", start: "20261227T115200Z", end: "20261227T140000Z" }
     ];
     const esc   = (t) => t.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
     const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
