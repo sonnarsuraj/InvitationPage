@@ -1279,6 +1279,117 @@
       text-align: center;
     }
 
+    /* ---------------- RSVP ---------------- */
+    .rsvp-card {
+      border-radius: 22px;
+      background: rgba(255, 252, 249, 0.94);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      padding: 22px 18px 18px;
+      box-shadow: 0 16px 34px rgba(110, 31, 47, 0.09);
+      display: grid;
+      gap: 14px;
+    }
+
+    .rsvp-field {
+      display: grid;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .rsvp-field > span {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .rsvp-field input,
+    .rsvp-field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 12px;
+      background: #fffdfb;
+      color: var(--text-dark);
+      font-family: var(--font-body);
+      font-size: 16px; /* 16px stops iOS zooming into the field */
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .rsvp-field textarea { resize: vertical; min-height: 84px; }
+
+    .rsvp-field input:focus,
+    .rsvp-field textarea:focus {
+      border-color: var(--wine-soft);
+      box-shadow: 0 0 0 3px rgba(138, 44, 63, 0.12);
+    }
+
+    .rsvp-row {
+      display: grid;
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: 12px;
+    }
+
+    .rsvp-choice {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .rsvp-choice label { position: relative; cursor: pointer; }
+
+    .rsvp-choice input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .rsvp-choice span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 8px;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 14px;
+      background: #fffdfb;
+      color: var(--wine);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.3;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .rsvp-choice input:checked + span {
+      background: linear-gradient(135deg, var(--wine) 0%, var(--wine-dark) 100%);
+      border-color: var(--gold);
+      color: #f9e8b2;
+    }
+
+    .rsvp-choice input:focus-visible + span {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .rsvp-submit { width: 100%; margin-top: 4px; }
+    .rsvp-submit[disabled] { opacity: 0.7; }
+
+    .rsvp-status {
+      min-height: 1.2em;
+      font-size: 0.82rem;
+      color: var(--wine);
+      text-align: center;
+    }
+
+    .rsvp-status.is-error { color: #a12b2b; }
+
+    @media (max-width: 360px) {
+      .rsvp-row { grid-template-columns: 1fr; }
+    }
+
     .illustrated-map {
       display: block;
       position: relative;
@@ -1832,6 +1943,50 @@
           </button>
         </div>
       </div>
+    </section>
+
+    <!-- 7b. RSVP — sends to the same Google Sheet as the main invitation -->
+    <section id="rsvp" class="reveal">
+      <div class="eyebrow">Kindly Reply</div>
+      <h2 class="section-heading">Will You Join Us?</h2>
+      <p class="section-sub">Your presence would make our day complete. Please let us know.</p>
+
+      <form class="rsvp-card" id="rsvp-form" novalidate>
+        <label class="rsvp-field">
+          <span>Your name</span>
+          <input type="text" name="name" autocomplete="name" required />
+        </label>
+
+        <div class="rsvp-choice" role="radiogroup" aria-label="Will you attend?">
+          <label>
+            <input type="radio" name="attendance" value="Joyfully attending" required />
+            <span>Joyfully attending</span>
+          </label>
+          <label>
+            <input type="radio" name="attendance" value="Sorry, can't attend" />
+            <span>Sorry, can't attend</span>
+          </label>
+        </div>
+
+        <div class="rsvp-row">
+          <label class="rsvp-field">
+            <span>Guests</span>
+            <input type="number" name="guests" min="1" max="10" value="1" inputmode="numeric" />
+          </label>
+          <label class="rsvp-field">
+            <span>Email (optional)</span>
+            <input type="email" name="email" autocomplete="email" />
+          </label>
+        </div>
+
+        <label class="rsvp-field">
+          <span>A note for the couple (optional)</span>
+          <textarea name="message" rows="3"></textarea>
+        </label>
+
+        <button class="btn-wine-solid rsvp-submit" type="submit">Send RSVP</button>
+        <p class="rsvp-status" id="rsvp-status" role="status" aria-live="polite"></p>
+      </form>
     </section>
 
     <!-- 8. CLOSING -->
@@ -2533,6 +2688,70 @@
           `${blessings} ${blessings === 1 ? "blessing" : "blessings"} showered with love`;
         showToast("Thank you for your warm blessings!");
       });
+
+      /* RSVP → same Google Sheet as the main invitation; WhatsApp only as a backup */
+      (function () {
+        const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbz0CRkB5zqQ_jb0Sbt8W9VyAd36lbH6CKn2FEu0vtLv9AaO_hgItWH2PpTgWMBWcH0F/exec";
+        const RSVP_WHATSAPP = "919272850850";
+        const form   = document.getElementById("rsvp-form");
+        const status = document.getElementById("rsvp-status");
+        if (!form) return;
+        const btn = form.querySelector(".rsvp-submit");
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const data = new FormData(form);
+          status.classList.remove("is-error");
+
+          if (!String(data.get("name") || "").trim()) {
+            status.textContent = "Please enter your name.";
+            status.classList.add("is-error");
+            form.querySelector('[name="name"]').focus();
+            return;
+          }
+          if (!data.get("attendance")) {
+            status.textContent = "Please let us know if you can attend.";
+            status.classList.add("is-error");
+            return;
+          }
+
+          btn.disabled = true;
+          btn.textContent = "Sending…";
+          status.textContent = "";
+
+          const body = new URLSearchParams();
+          data.forEach((v, k) => body.append(k, v));
+          body.append("page", location.pathname || "/2");
+
+          let sent = false;
+          try {
+            /* Apps Script replies without CORS headers (opaque); no network error = saved */
+            await fetch(RSVP_ENDPOINT, { method: "POST", mode: "no-cors", body });
+            sent = true;
+          } catch (err) {
+            sent = false;
+          }
+
+          btn.disabled = false;
+          btn.textContent = "Send RSVP";
+
+          if (sent) {
+            form.reset();
+            status.textContent = "Thank you! Your RSVP has been received ♡";
+            showToast("RSVP sent — thank you!");
+          } else {
+            const lines = [
+              "RSVP — Sushant & Ankita's Wedding (27 Dec 2026)",
+              "Name: " + data.get("name"),
+              "Attendance: " + data.get("attendance")
+            ];
+            if (data.get("guests"))  lines.push("Guests: " + data.get("guests"));
+            if (data.get("email"))   lines.push("Email: " + data.get("email"));
+            if (data.get("message")) lines.push("Note: " + data.get("message"));
+            window.location.href = "https://wa.me/" + RSVP_WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
+          }
+        });
+      })();
 
       document.getElementById("share-invite-btn").addEventListener("click", () => {
         const shareData = {
