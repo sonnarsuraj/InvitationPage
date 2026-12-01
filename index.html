@@ -2098,32 +2098,131 @@ textarea{
 }
 
 footer{
-    padding:55px 20px;
+    position:relative;
 
-    background:#e8cec2;
+    padding:60px 20px 56px;
+
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255,250,241,.55), transparent 60%),
+        linear-gradient(180deg, #ecd3c7 0%, #e3c1b3 100%);
 
     text-align:center;
+
+    overflow:hidden;
 }
 
-.footer-names{
+/* thin gold rule along the top edge */
+footer::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:50%;
+    width:min(420px,70%);
+    height:1px;
+    transform:translateX(-50%);
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.footer-ornament{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+
+    color:var(--gold);
+    font-size:16px;
+}
+
+.footer-ornament span{
+    width:56px;
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold));
+}
+
+.footer-ornament span:last-child{
+    background:linear-gradient(90deg, var(--gold), transparent);
+}
+
+.footer-crest{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+
+    width:96px;
+    height:96px;
+
+    margin:22px auto 18px;
+
+    border:1px solid rgba(200,155,85,.7);
+    border-radius:50%;
+
+    background:rgba(255,253,249,.45);
+
+    box-shadow:
+        0 0 0 6px rgba(255,253,249,.25),
+        0 0 0 7px rgba(200,155,85,.35),
+        0 14px 30px rgba(94,62,45,.12);
+
+    color:var(--ink);
+    font-size:32px;
+    line-height:1;
+}
+
+.footer-crest em{
+    color:var(--rose);
+    font-size:22px;
+}
+
+.footer-blessing{
+    color:var(--gold);
+
+    font-size:22px;
+    letter-spacing:.08em;
+}
+
+.footer-thanks{
+    max-width:420px;
+
+    margin:14px auto 0;
+
+    color:#6d5b53;
+
+    font-size:15px;
+    font-style:italic;
+    line-height:1.7;
+}
+
+.footer-tag{
+    display:inline-block;
+
+    margin-top:22px;
+    padding:8px 18px;
+
+    border:1px solid rgba(217,130,139,.45);
+    border-radius:999px;
+
     color:var(--rose);
 
-    font-size:38px;
-
-    font-style:italic;
+    font:600 11px Arial,sans-serif;
+    letter-spacing:.14em;
 }
 
-footer p{
-    margin-top:8px;
+@media(max-width:600px){
+    footer{
+        padding:50px 18px 46px;
+    }
 
-    opacity:.65;
+    .footer-crest{
+        width:84px;
+        height:84px;
+        font-size:28px;
+    }
 
-    font:
-        11px Arial,sans-serif;
-
-    letter-spacing:.13em;
-
-    text-transform:uppercase;
+    .footer-thanks{
+        max-width:300px;
+        font-size:13.5px;
+    }
 }
 
 
@@ -3233,11 +3332,7 @@ footer p{
     }
 
     footer{
-        padding:65px 32px;
-    }
-
-    .footer-names{
-        font-size:42px;
+        padding:70px 32px 64px;
     }
 }
 
@@ -3994,7 +4089,7 @@ button {
         </div>
 
         <div class="countdown-heart">
-            Sushant &amp; Ankita · 27 December 2026
+            Every heartbeat brings us closer to forever ♡
         </div>
 
     </div>
@@ -4004,13 +4099,26 @@ button {
 
 <footer>
 
-    <div class="footer-names">
-        Sushant &amp; Ankita
+    <div class="footer-ornament" aria-hidden="true">
+        <span></span>✿<span></span>
     </div>
 
-    <p>
-        Made with love · 27 December 2026
+    <div class="footer-crest" aria-label="Sushant and Ankita">
+        <span>S</span><em>&amp;</em><span>A</span>
+    </div>
+
+    <div class="footer-blessing" lang="mr">
+        शुभ विवाह
+    </div>
+
+    <p class="footer-thanks">
+        Two hearts, one journey — and you are part of our story.
+        Thank you for your love and blessings.
     </p>
+
+    <div class="footer-tag">
+        #SushantWedsAnkita
+    </div>
 
 </footer>
 
