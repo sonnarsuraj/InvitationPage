@@ -1375,11 +1375,43 @@ textarea{
 }
 
 .gallery-slide img{
+    position:relative;
+    z-index:1;
     width:100%;
     height:100%;
     object-fit:cover;
+    object-position:var(--focus, 50% 50%);
     transform:scale(1.02);
     transition:transform 1.1s ease;
+}
+
+/* Blurred copy of the same photo fills the frame behind it, so portrait
+   photos can be shown whole on wide screens without empty bars. */
+.gallery-slide::before{
+    content:"";
+    position:absolute;
+    inset:-40px;
+    z-index:0;
+    background:
+        linear-gradient(rgba(255,248,240,.38), rgba(255,248,240,.38)),
+        var(--photo) center / cover no-repeat;
+    filter:blur(30px) saturate(1.1);
+    pointer-events:none;
+}
+
+.gallery-slide::after{
+    z-index:2;
+}
+
+/* Tablets and desktops: the frame is landscape, so show the whole photo. */
+@media(min-width:701px){
+    .gallery-slide img{
+        object-fit:contain;
+    }
+
+    .gallery-slide.active img{
+        transform:scale(1.02);
+    }
 }
 
 .gallery-slide.active img{
@@ -4158,39 +4190,39 @@ button {
 
             <div class="gallery-track" id="galleryTrack">
 
-                <div class="gallery-slide active">
+                <div class="gallery-slide active" style="--photo:url('assets/gallery1.webp'); --focus:70% 50%;">
                     <img
-                        src="assets/hinducouple1.webp"
+                        src="assets/gallery1.webp"
                         loading="lazy"
                         decoding="async"
-                        alt="Sushant and Ankita"
+                        alt="Sushant and Ankita by the lake"
                     >
                 </div>
 
-                <div class="gallery-slide">
+                <div class="gallery-slide" style="--photo:url('assets/gallery2.webp'); --focus:50% 22%;">
                     <img
-                        src="assets/hinducouple2.webp"
+                        src="assets/gallery2.webp"
                         loading="lazy"
                         decoding="async"
-                        alt="Wedding floral scene"
+                        alt="Sushant and Ankita, a close moment"
                     >
                 </div>
 
-                <div class="gallery-slide">
+                <div class="gallery-slide" style="--photo:url('assets/gallery3.webp'); --focus:50% 22%;">
                     <img
-                        src="assets/hinucouple3.webp"
+                        src="assets/gallery3.webp"
                         loading="lazy"
                         decoding="async"
-                        alt="Wedding venue"
+                        alt="Sushant and Ankita with sunflowers"
                     >
                 </div>
 
-                <div class="gallery-slide">
+                <div class="gallery-slide" style="--photo:url('assets/gallery4.webp'); --focus:50% 55%;">
                     <img
-                        src="assets/hinducouple4.webp"
+                        src="assets/gallery4.webp"
                         loading="lazy"
                         decoding="async"
-                        alt="Floral wedding card"
+                        alt="Sushant and Ankita on the lakeshore"
                     >
                 </div>
 
@@ -5418,7 +5450,20 @@ function downloadWeddingCalendar(){
     });
     lines.push("END:VCALENDAR");
 
-    const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    /* Calendar lines may be at most 75 bytes; longer ones continue on the
+       next line after a space. Never split a letter (Marathi letters are 3 bytes). */
+    const foldLine = (line) => {
+        const enc = new TextEncoder();
+        let out = "", cur = "", size = 0, limit = 75;
+        for (const ch of line) {
+            const n = enc.encode(ch).length;
+            if (size + n > limit) { out += cur + "\r\n "; cur = ""; size = 0; limit = 74; }
+            cur += ch; size += n;
+        }
+        return out + cur;
+    };
+
+    const blob = new Blob([lines.map(foldLine).join("\r\n")], { type: "text/calendar;charset=utf-8" });
     const url  = URL.createObjectURL(blob);
     const a    = document.createElement("a");
     a.href     = url;
@@ -5435,7 +5480,7 @@ function downloadWeddingCalendar(){
     if(!btn){ return; }
     btn.addEventListener("click", function(){
         downloadWeddingCalendar();
-        if(note){ note.textContent = "Downloaded ♡ Open the file to save all 4 events."; }
+        if(note){ note.textContent = "Downloaded ♡ Open the file to save all 3 events."; }
     });
 })();
 

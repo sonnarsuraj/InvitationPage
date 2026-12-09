@@ -1,0 +1,5935 @@
+<!DOCTYPE html>
+<html lang="mr" class="intro-active">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="सुशांत आणि अंकिता यांच्या शुभ विवाहाचे आग्रहाचे निमंत्रण — रविवार, २७ डिसेंबर २०२६, आहेर गार्डन, पुणे.">
+<!-- Link preview (WhatsApp / Facebook / iMessage). -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="सुशांत &amp; अंकिता — शुभ विवाह निमंत्रण">
+<meta property="og:description" content="सुशांत आणि अंकिता यांच्या शुभ विवाहाचे आग्रहाचे निमंत्रण — रविवार, २७ डिसेंबर २०२६, आहेर गार्डन, पुणे.">
+<meta property="og:url" content="https://sushantankita.vercel.app/3">
+<meta property="og:image" content="https://sushantankita.vercel.app/assets/og-preview-mr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>सुशांत & अंकिता — शुभ विवाह निमंत्रण</title>
+
+<!-- Marathi (Devanagari) fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
+
+<noscript>
+<style>
+    html.intro-active,
+    body.intro-active{ overflow:auto !important; height:auto !important; }
+    .intro{ display:none !important; }
+</style>
+</noscript>
+
+<style>
+
+:root{
+    --cream:#fffaf1;
+    --peach:#f8d8c9;
+    --rose:#d9828b;
+    --gold:#c89b55;
+    --sage:#71806b;
+    --ink:#493b37;
+    --white:#fffdf9;
+    --light-text:#75645d;
+    --shadow:0 24px 60px rgba(94,62,45,.18);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+    touch-action:manipulation;
+}
+
+body{
+    margin:0;
+    color:var(--ink);
+    background:var(--cream);
+    font-family:Georgia,"Tiro Devanagari Marathi","Times New Roman",serif;
+
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+html.intro-active,
+body.intro-active{
+    overflow: hidden;
+    height: 100%;
+    overscroll-behavior: none;
+}
+
+img{
+    display:block;
+    max-width:100%;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button,
+input,
+select,
+textarea{
+    font:inherit;
+}
+
+.section{
+    position:relative;
+    padding:100px 20px;
+}
+
+.container{
+    width:min(1120px,92%);
+    margin:auto;
+}
+
+.eyebrow{
+    display:inline-block;
+    margin-bottom:15px;
+    color:var(--rose);
+    font:600 11px Arial,"Mukta",sans-serif;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+}
+
+.section-title{
+    margin-bottom:18px;
+    font-size:clamp(40px,5vw,68px);
+    line-height:.98;
+    font-weight:500;
+}
+
+.section-copy{
+    max-width:680px;
+    margin:0 auto 45px;
+    color:#74635c;
+    font-size:17px;
+    line-height:1.8;
+    text-align:center;
+}
+
+
+/* =========================================================
+   INTRO — STANDALONE FIRST PAGE  (TAP TO ENTER)
+   ========================================================= */
+
+.intro{
+    position: fixed;
+    inset: 0;
+
+    z-index: 100;
+
+    overflow: hidden;
+    background: #a9d6f2;
+    isolation: isolate;
+
+    /* whole stage is tappable */
+    cursor: pointer;
+
+    /* 3D stage — every layer sits on its own Z plane */
+    perspective: 1200px;
+    perspective-origin: 50% 46%;
+
+    opacity: 1;
+    transition: opacity 1.2s cubic-bezier(.22,.61,.36,1);
+}
+
+.intro.is-done{
+    opacity: 0;
+    pointer-events: none;
+    cursor: default;
+}
+
+/* ---- Sky — FARTHEST plane (z = -420px) ---- */
+.intro-sky{
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+    object-position:center top;
+
+    z-index:1;
+
+    transform: translate3d(0, 0, -420px) scale(1.485);
+    transform-origin:center center;
+
+    will-change:transform;
+    pointer-events:none;
+    user-select:none;
+    -webkit-user-drag:none;
+}
+
+/* ---- Couple names at the top — NEAR plane (z = +70px) ---- */
+.intro-names{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 4;
+
+    padding: clamp(14px, 2.5svh, 30px) 16px 0;
+
+    display: flex;
+    justify-content: center;
+
+    transform: translate3d(0, 0, 70px) scale(.9417);
+    transform-origin: 50% 50%;
+
+    will-change: transform, opacity;
+    pointer-events: none;
+}
+
+.intro-plaque{
+    position: relative;
+    width: min(350px, 92vw);
+    padding: clamp(12px, 2svh, 18px) 20px clamp(10px, 1.8svh, 16px);
+    border-radius: 26px;
+    background: linear-gradient(170deg, rgba(255, 252, 246, 0.86) 0%, rgba(255, 244, 232, 0.76) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(200, 155, 85, 0.75);
+    box-shadow:
+        0 18px 42px rgba(43, 59, 71, 0.16),
+        inset 0 0 0 4px rgba(255, 255, 255, 0.55);
+    text-align: center;
+    color: #493b37;
+}
+
+.intro-plaque::before{
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 20px;
+    border: 0.75px solid rgba(200, 155, 85, 0.45);
+    pointer-events: none;
+}
+
+.intro-lotus{
+    display: block;
+    width: 34px;
+    height: 18px;
+    margin: 0 auto 6px;
+}
+
+.intro-names-kicker{
+    font: 600 9.5px Arial,"Mukta",sans-serif;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: #8c642b;
+    margin-bottom: 8px;
+}
+
+.intro-names-title{
+    font-family: Georgia, "Tiro Devanagari Marathi", "Times New Roman", serif;
+    font-size: clamp(32px, 8.2vw, 62px);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: .02em;
+    background: linear-gradient(115deg, #493b37 0%, #8c5f1a 35%, #c89b55 50%, #493b37 72%, #8c5f1a 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: introFoilShimmer 6s linear infinite;
+}
+
+.intro-names-title span{
+    color: #d9828b;
+    -webkit-text-fill-color: #d9828b;
+    font-style: italic;
+    font-size: .62em;
+    display: inline-block;
+    padding: 0 .1em;
+    transform: translateY(-.06em);
+}
+
+.intro-names-date{
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font: 600 11px Arial,"Mukta",sans-serif;
+    letter-spacing: .28em;
+    color: #6d5247;
+}
+
+.intro-names-date::before,
+.intro-names-date::after{
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200, 155, 85, 0.85), transparent);
+}
+
+@keyframes introFoilShimmer{
+    0%{ background-position: 0% 50%; }
+    100%{ background-position: 220% 50%; }
+}
+
+/* ---- Temple — MID plane (z = 0), own 3D context ---- */
+
+.intro-temple-wrap{
+    position:absolute;
+    inset:0;
+
+    z-index:3;
+    overflow:hidden;
+    pointer-events:none;
+
+    display:block;
+
+    perspective: 1400px;
+    perspective-origin: 50% 50%;
+}
+
+.intro-temple{
+    display:block;
+
+    position:absolute;
+    top:clamp(72px, 11svh, 115px);
+    left:47%;
+
+    height:138vh;
+    height:138svh;
+    width:auto;
+
+    max-width:none;
+    max-height:none;
+
+    transform: translate3d(-50%, 0, 0) scale(1);
+    transform-origin:50% 91.5%;
+
+    will-change:transform;
+    backface-visibility:hidden;
+
+    pointer-events:none;
+    user-select:none;
+    -webkit-user-drag:none;
+}
+
+/* ---- Fade to white ---- */
+.intro-fade{
+    position:absolute;
+    inset:0;
+    z-index:6;
+
+    opacity:0;
+    pointer-events:none;
+
+    transform-origin:center center;
+    will-change:transform,opacity;
+
+    background:
+        radial-gradient(
+            circle at 50% 52%,
+            #fffdf6 0%,
+            #fff8ec 58%,
+            #fffaf1 100%
+        );
+}
+
+/* ---- Tap cue — CLOSEST plane (z = +45px) ---- */
+.intro-cue{
+    position:absolute;
+
+    left:50%;
+    bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+
+    z-index:99;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    transform:translate3d(-50%, 0, 45px) scale(.9625);
+    transform-origin:50% 50%;
+
+    color:#ffffff;
+
+    font:600 10px Arial,"Mukta",sans-serif;
+    letter-spacing:.30em;
+
+    text-transform:uppercase;
+    white-space:nowrap;
+
+    text-align:center;
+
+    text-shadow:0 1px 4px rgba(0,0,0,.3);
+
+    pointer-events:none;
+    will-change:transform,opacity;
+
+    visibility:visible;
+}
+
+/* Royal wine pill with a flowing gold-foil border, light sweep,
+   breathing gold glow and twinkling sparkles */
+.intro-cue-label{
+    position:relative;
+    overflow:hidden;
+
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+
+    padding:14px 26px;
+
+    color:#fbe7ad;
+    font:700 11.5px Arial,"Mukta",sans-serif;
+    letter-spacing:.32em;
+
+    border:1.5px solid transparent;
+    border-radius:999px;
+
+    background:
+        linear-gradient(135deg, #8a2438 0%, #5c1524 55%, #44101b 100%) padding-box,
+        linear-gradient(110deg, #a67c1e, #f7e2a1, #d4af37, #fff6d6, #b8862b, #f7e2a1, #a67c1e) border-box;
+    background-size:100% 100%, 300% 100%;
+
+    text-shadow:
+        0 0 8px rgba(247,226,161,.55),
+        0 1px 2px rgba(0,0,0,.45);
+
+    animation:
+        introCueBorder 4.5s linear infinite,
+        introCueGlow 2.4s ease-in-out infinite;
+}
+
+/* light sweep across the pill */
+.intro-cue-label::before{
+    content:"";
+    position:absolute;
+    top:-20%;
+    bottom:-20%;
+    left:-40%;
+    width:35%;
+
+    background:linear-gradient(
+        100deg,
+        transparent 0%,
+        rgba(255,246,214,.0) 20%,
+        rgba(255,246,214,.55) 50%,
+        rgba(255,246,214,0) 80%,
+        transparent 100%
+    );
+
+    transform:skewX(-20deg);
+    pointer-events:none;
+
+    animation:introCueSweep 3.2s ease-in-out infinite;
+}
+
+.intro-cue-text{
+    position:relative;
+    margin-right:-.32em;   /* balance trailing letter-spacing */
+}
+
+.intro-cue-spark{
+    position:relative;
+
+    color:#f7e2a1;
+    font-style:normal;
+    font-size:10px;
+    letter-spacing:0;
+
+    animation:introCueTwinkle 1.8s ease-in-out infinite;
+}
+
+.intro-cue-spark:last-child{
+    animation-delay:.9s;
+}
+
+@keyframes introCueBorder{
+    from{ background-position:0 0, 0% 50%; }
+    to  { background-position:0 0, 300% 50%; }
+}
+
+@keyframes introCueGlow{
+    0%,100%{
+        box-shadow:
+            0 10px 26px rgba(40,8,14,.45),
+            0 0 14px rgba(212,175,55,.35),
+            0 0 0 0 rgba(212,175,55,.55);
+    }
+    50%{
+        box-shadow:
+            0 10px 26px rgba(40,8,14,.45),
+            0 0 26px rgba(247,226,161,.7),
+            0 0 0 12px rgba(212,175,55,0);
+    }
+}
+
+@keyframes introCueSweep{
+    0%      { left:-40%; }
+    55%,100%{ left:120%; }
+}
+
+@keyframes introCueTwinkle{
+    0%,100%{ opacity:.35; transform:scale(.75) rotate(0deg); }
+    50%    { opacity:1;   transform:scale(1.2) rotate(45deg); }
+}
+
+/* golden tap ripple below the label */
+.intro-cue::after{
+    content:"";
+    display:block;
+
+    width:10px;
+    height:10px;
+
+    margin:14px auto 0;
+
+    border-radius:50%;
+
+    background:radial-gradient(circle, #fff6d6 0%, #d4af37 70%);
+    box-shadow:0 0 0 0 rgba(212,175,55,.6);
+
+    animation:introCueTap 1.9s ease-out infinite;
+}
+
+@keyframes introCueTap{
+    0%  { transform:scale(.8); box-shadow:0 0 0 0 rgba(247,226,161,.75); }
+    70% { transform:scale(1);  box-shadow:0 0 0 14px rgba(247,226,161,0); }
+    100%{ transform:scale(.8); box-shadow:0 0 0 0 rgba(247,226,161,0); }
+}
+
+@media(max-width:700px){
+
+    .intro-temple{
+        top:clamp(64px, 10svh, 96px);
+        height:120vh;
+        height:120svh;
+    }
+
+    .intro-names{
+        padding: clamp(14px, 2.5svh, 24px) 16px 0;
+        transform: translate3d(0, 0, 55px) scale(.9542);
+    }
+
+    .intro-names-kicker{
+        margin-bottom: 12px;
+        font-size: 9px;
+        letter-spacing: .28em;
+    }
+
+    .intro-names-date{
+        margin-top: 12px;
+        font-size: 12px;
+        letter-spacing: .22em;
+    }
+
+    .intro-cue{
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+        font-size: 8px;
+        letter-spacing: .24em;
+    }
+
+    .intro-cue-label{
+        gap: 10px;
+        padding: 13px 22px;
+        font-size: 11px;
+        letter-spacing: .28em;
+    }
+
+    .intro-cue-text{
+        margin-right: -.28em;
+    }
+
+    .intro-cue::after{
+        width: 9px;
+        height: 9px;
+        margin-top: 12px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    .intro-cue::after,
+    .intro-cue-label,
+    .intro-cue-label::before,
+    .intro-cue-spark{
+        animation: none;
+    }
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    position:relative;
+    width:100%;
+
+    height:100vh;
+    height:100svh;
+
+    min-height:680px;
+    overflow:hidden;
+    background:#f4eadf;
+    isolation:isolate;
+}
+
+.hero-parallax{
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    z-index:1;
+
+    pointer-events:none;
+
+    contain:layout paint;
+}
+
+.hero-layer{
+    position:absolute;
+
+    display:block;
+
+    pointer-events:none;
+    user-select:none;
+
+    max-width:none;
+    max-height:none;
+
+    will-change:transform;
+
+    backface-visibility:hidden;
+
+    transform-origin:center center;
+
+    -webkit-user-drag:none;
+}
+
+.hero-bg{
+    z-index:1;
+
+    width:108%;
+    height:108%;
+
+    top:-4%;
+    left:-4%;
+
+    object-fit:cover;
+    object-position:center center;
+
+    transform:
+        translate3d(0,0,0)
+        scale(1.015);
+
+    transform-origin:center center;
+}
+
+.hero-couple{
+    z-index:2;
+
+    width:auto;
+    height:88%;
+
+    max-width:none;
+    max-height:none;
+
+    left:50%;
+    top:53%;
+
+    transform:
+        translate3d(-50%,-50%,0)
+        scale(1);
+
+    object-fit:contain;
+
+    transform-origin:center center;
+}
+
+.hero-flowers{
+    z-index:3;
+
+    width:auto;
+    height:108%;
+
+    max-width:none;
+    max-height:none;
+
+    left:50%;
+    top:52%;
+
+    transform:
+        translate3d(-50%,-50%,0)
+        scale(1);
+
+    object-fit:contain;
+
+    transform-origin:center center;
+}
+
+.hero-content{
+    position:absolute;
+    inset:0;
+
+    z-index:20;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+
+    padding:35px 20px 20px;
+
+    text-align:center;
+
+    pointer-events:none;
+
+    will-change:transform;
+}
+
+.hero-content-inner{
+    width:min(850px,94vw);
+
+    padding:0;
+
+    background:transparent;
+    border:none;
+    box-shadow:none;
+}
+
+.hero-kicker{
+    margin-bottom:18px;
+
+    color:var(--ink);
+
+    font:600 11px Arial,"Mukta",sans-serif;
+    letter-spacing:.34em;
+
+    text-transform:uppercase;
+
+    text-shadow:
+        0 2px 18px rgba(255,255,255,.95);
+}
+
+.hero h1{
+    margin:0;
+
+    color:var(--ink);
+
+    font-size:clamp(58px,9vw,116px);
+    font-weight:500;
+    line-height:.80;
+
+    text-shadow:
+        0 3px 25px rgba(255,255,255,.85);
+}
+
+.hero-and{
+    margin:10px 0;
+
+    color:var(--rose);
+
+    font-size:23px;
+    font-style:italic;
+
+    text-shadow:
+        0 2px 15px rgba(255,255,255,.95);
+}
+
+.hero-date{
+    margin-top:18px;
+
+    color:var(--ink);
+
+    font-size:18px;
+    letter-spacing:.16em;
+
+    text-shadow:
+        0 2px 16px rgba(255,255,255,.9);
+}
+
+.hero-sub{
+    max-width:520px;
+
+    margin:18px auto 0;
+
+    color:#6d5b53;
+
+    font-size:15px;
+    line-height:1.7;
+
+    text-shadow:
+        0 2px 15px rgba(255,255,255,.95);
+}
+
+.scroll-cue{
+    position:absolute;
+
+    bottom:20px;
+    left:50%;
+
+    z-index:30;
+
+    transform:translateX(-50%);
+
+    color:var(--ink);
+
+    font:600 9px Arial,"Mukta",sans-serif;
+    letter-spacing:.25em;
+
+    text-transform:uppercase;
+    white-space:nowrap;
+
+    text-shadow:
+        0 2px 12px rgba(255,255,255,.95);
+
+    pointer-events:none;
+}
+
+.scroll-cue::after{
+    content:"";
+
+    display:block;
+
+    width:1px;
+    height:34px;
+
+    margin:9px auto 0;
+
+    background:currentColor;
+}
+
+
+/* =========================================================
+   PARENTS
+========================================================= */
+
+.parents{
+    position:relative;
+    background:
+        linear-gradient(
+            135deg,
+            #fffaf1 0%,
+            #fff3ed 48%,
+            #fbe9df 100%
+        );
+    text-align:center;
+    overflow:hidden;
+}
+
+.parents-heading{
+    max-width:760px;
+    margin:0 auto 48px;
+    text-align:center;
+}
+
+.parents-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:30px;
+    max-width:900px;
+    margin:0 auto;
+}
+
+.parent-card{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    padding:36px 28px 30px;
+
+    border:1.5px solid rgba(200,155,85,.48);
+    border-radius:28px;
+    background:
+        radial-gradient(circle at 50% 12%, rgba(255,244,225,.75), transparent 62%),
+        linear-gradient(
+            155deg,
+            rgba(255,253,249,.92) 0%,
+            rgba(255,248,240,.82) 55%,
+            rgba(252,238,226,.72) 100%
+        );
+
+    box-shadow:
+        0 24px 55px rgba(94,62,45,.13),
+        0 8px 22px rgba(94,62,45,.06),
+        inset 0 1px 0 rgba(255,255,255,.98),
+        inset 0 0 0 5px rgba(255,255,255,.45);
+
+    backdrop-filter:blur(22px) saturate(165%);
+    -webkit-backdrop-filter:blur(22px) saturate(165%);
+
+    transition:
+        transform .35s cubic-bezier(.22,.61,.36,1),
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+.parent-card::before{
+    content:"";
+    position:absolute;
+    top:-65%;
+    left:-75%;
+    width:52%;
+    height:230%;
+    z-index:0;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(255,255,255,.08) 30%,
+            rgba(255,255,255,.72) 50%,
+            rgba(255,255,255,.10) 70%,
+            transparent 100%
+        );
+
+    transform:rotate(18deg) translateX(-20%);
+    pointer-events:none;
+    opacity:0;
+    animation:parentGlassSweep 5.2s ease-in-out infinite;
+}
+
+.parent-card::after{
+    content:"";
+    position:absolute;
+    inset:8px;
+    z-index:0;
+    border-radius:21px;
+    pointer-events:none;
+
+    border:0.75px solid rgba(200,155,85,.38);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.26) 0%,
+            transparent 48%,
+            rgba(200,155,85,.05) 100%
+        );
+}
+
+.parent-card > *{
+    position:relative;
+    z-index:1;
+}
+
+.parent-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(255,255,255,.94);
+    box-shadow:
+        0 30px 65px rgba(94,62,45,.19),
+        0 10px 26px rgba(94,62,45,.08),
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 0 -1px 0 rgba(200,155,85,.15),
+        inset 0 0 0 1px rgba(255,255,255,.28);
+}
+
+.parent-symbol{
+    position:relative;
+    width:52px;
+    height:52px;
+    display:grid;
+    place-items:center;
+    margin:0 auto 14px;
+
+    border:1.25px solid rgba(200,155,85,.65);
+    border-radius:50%;
+
+    background:
+        radial-gradient(circle at 35% 30%, #ffffff 0%, #fcf1de 70%, #f3dec0 100%);
+
+    color:var(--gold);
+    font-size:20px;
+
+    box-shadow:
+        0 10px 24px rgba(94,62,45,.10),
+        inset 0 0 0 3px rgba(255,255,255,.75);
+}
+
+.parent-symbol::before,
+.parent-symbol::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    width:44px;
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(200,155,85,.55));
+}
+
+.parent-symbol::before{ right:calc(100% + 10px); }
+.parent-symbol::after{ left:calc(100% + 10px); transform:scaleX(-1); }
+
+.parent-card h3{
+    margin-bottom:14px;
+    color:var(--ink);
+    font-size:clamp(28px,3.5vw,38px);
+    font-weight:500;
+    line-height:1.1;
+    text-shadow:0 2px 14px rgba(255,255,255,.65);
+}
+
+.parent-names{
+    display:grid;
+    gap:7px;
+}
+
+.parent-name{
+    color:var(--ink);
+    font-size:18px;
+    line-height:1.5;
+}
+
+.parent-name strong{
+    display:block;
+    margin-bottom:2px;
+    color:var(--rose);
+    font:600 9px Arial,"Mukta",sans-serif;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+}
+
+.parent-divider{
+    position:relative;
+    width:88px;
+    height:1px;
+    margin:18px auto 0;
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(200,155,85,.65),
+            transparent
+        );
+}
+
+.parent-divider::after{
+    content:"✦";
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -52%);
+    padding:0 6px;
+    background:#fffaf3;
+    color:var(--gold);
+    font-size:10px;
+}
+
+@keyframes parentGlassSweep{
+    0%,42%{
+        transform:translateX(-20%) rotate(18deg);
+        opacity:0;
+    }
+
+    50%{
+        opacity:.95;
+    }
+
+    72%,100%{
+        transform:translateX(390%) rotate(18deg);
+        opacity:0;
+    }
+}
+
+@media(max-width:700px){
+    .parents{
+        padding-left:15px;
+        padding-right:15px;
+    }
+
+    .parents-heading{
+        margin-bottom:32px;
+    }
+
+    .parents-grid{
+        grid-template-columns:1fr;
+        gap:18px;
+        max-width:430px;
+    }
+
+    .parent-card{
+        padding:24px 20px 22px;
+        border-radius:24px;
+
+        backdrop-filter:blur(18px) saturate(155%);
+        -webkit-backdrop-filter:blur(18px) saturate(155%);
+
+        box-shadow:
+            0 18px 42px rgba(94,62,45,.14),
+            0 6px 18px rgba(94,62,45,.07),
+            inset 0 1px 0 rgba(255,255,255,.98),
+            inset 0 -1px 0 rgba(200,155,85,.10);
+    }
+
+    .parent-card::after{
+        border-radius:17px;
+    }
+
+    .parent-divider{
+        margin-top:16px;
+    }
+
+    .parent-symbol{
+        width:46px;
+        height:46px;
+        margin-bottom:12px;
+        font-size:18px;
+    }
+
+    .parent-card h3{
+        margin-bottom:12px;
+        font-size:29px;
+    }
+
+    .parent-name{
+        font-size:16px;
+        line-height:1.45;
+    }
+
+    .parent-card:hover{
+        transform:none;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    .parent-card{
+        transition:none;
+    }
+
+    .parent-card::before{
+        animation:none;
+        opacity:0;
+    }
+
+    .parent-card:hover{
+        transform:none;
+    }
+}
+
+
+/* =========================================================
+   EVENTS
+========================================================= */
+
+.events{
+    background:#fdf7ee;
+}
+
+.events-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,minmax(0,1fr));
+
+    gap:28px;
+
+    perspective:1400px;
+
+    align-items:stretch;
+}
+
+.event-card{
+    position:relative;
+    width:100%;
+    aspect-ratio:3 / 4;
+    height:auto;
+    min-height:0;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:center;
+
+    padding:48px 28px 42px;
+    text-align:center;
+
+    transform-style:preserve-3d;
+
+    transition:
+        transform .18s ease,
+        filter .25s ease;
+
+    filter:
+        drop-shadow(
+            0 18px 22px
+            rgba(88,62,48,.16)
+        );
+
+    isolation:isolate;
+    overflow:hidden;
+}
+
+.event-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background-image:
+        url("assets/card.webp");
+
+    background-position:center;
+    background-size:100% 100%;
+    background-repeat:no-repeat;
+
+    z-index:-1;
+    pointer-events:none;
+    transform:translateZ(0);
+}
+
+.event-card::after{
+    content:"";
+    position:absolute;
+    inset:7px;
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.24),
+            transparent 45%,
+            rgba(200,155,85,.06)
+        );
+
+    z-index:-1;
+    pointer-events:none;
+}
+
+.event-icon{
+    position:absolute;
+
+    top:24px;
+    left:50%;
+
+    transform:
+        translateX(-50%)
+        translateZ(35px);
+
+    width:48px;
+    height:48px;
+
+    display:grid;
+    place-items:center;
+
+    border:1px solid rgba(200,155,85,.65);
+    border-radius:50%;
+
+    background:rgba(255,250,241,.82);
+    color:var(--gold);
+    font-size:22px;
+
+    box-shadow:
+        0 8px 20px
+        rgba(100,70,50,.10);
+
+    z-index:2;
+    pointer-events:none;
+}
+
+.event-content{
+    position:relative;
+    z-index:2;
+
+    width:100%;
+    min-height:82px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-end;
+
+    text-align:center;
+
+    transform:translateZ(28px);
+}
+
+.event-card h3{
+    order:1;
+
+    width:100%;
+    margin:0 0 12px;
+
+    color:var(--ink);
+    font-size:27px;
+    font-weight:500;
+    line-height:1.1;
+
+    transform:translateZ(28px);
+}
+
+.event-date{
+    order:2;
+
+    width:100%;
+    margin:0;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+
+    color:var(--rose);
+
+    font:
+        600 10px Arial,"Mukta",sans-serif;
+
+    letter-spacing:.15em;
+    line-height:1.4;
+    text-transform:uppercase;
+
+    transform:translateZ(25px);
+}
+
+.event-day{
+    display:block;
+    white-space:nowrap;
+}
+
+.event-time{
+    display:block;
+    white-space:nowrap;
+    color:var(--light-text);
+
+    font:
+        600 10px Arial,"Mukta",sans-serif;
+
+    letter-spacing:.12em;
+}
+
+.event-card:hover{
+    filter:
+        drop-shadow(
+            0 25px 32px
+            rgba(88,62,48,.22)
+        );
+}
+
+
+/* =========================================================
+   GALLERY
+========================================================= */
+
+.gallery{
+    background:
+        linear-gradient(
+            135deg,
+            #fffaf1,
+            #fff1eb
+        );
+    overflow:hidden;
+}
+
+.gallery-heading{
+    text-align:center;
+    margin-bottom:42px;
+}
+
+.gallery-carousel{
+    position:relative;
+    width:min(980px,94%);
+    margin:0 auto;
+    overflow:hidden;
+    border-radius:34px;
+    box-shadow:var(--shadow);
+    background:#eadbd0;
+    touch-action:pan-y;
+}
+
+.gallery-track{
+    display:flex;
+    width:400%;
+    transform:translateX(0);
+    transition:transform .75s cubic-bezier(.22,.61,.36,1);
+    will-change:transform;
+}
+
+.gallery-slide{
+    position:relative;
+    flex:0 0 25%;
+    width:25%;
+    aspect-ratio:16/10;
+    overflow:hidden;
+}
+
+.gallery-slide::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(73,59,55,.02),
+            rgba(73,59,55,.16)
+        );
+    pointer-events:none;
+}
+
+.gallery-slide img{
+    position:relative;
+    z-index:1;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:var(--focus, 50% 50%);
+    transform:scale(1.02);
+    transition:transform 1.1s ease;
+}
+
+/* Blurred copy of the same photo fills the frame behind it, so portrait
+   photos can be shown whole on wide screens without empty bars. */
+.gallery-slide::before{
+    content:"";
+    position:absolute;
+    inset:-40px;
+    z-index:0;
+    background:
+        linear-gradient(rgba(255,248,240,.38), rgba(255,248,240,.38)),
+        var(--photo) center / cover no-repeat;
+    filter:blur(30px) saturate(1.1);
+    pointer-events:none;
+}
+
+.gallery-slide::after{
+    z-index:2;
+}
+
+/* Tablets and desktops: the frame is landscape, so show the whole photo. */
+@media(min-width:701px){
+    .gallery-slide img{
+        object-fit:contain;
+    }
+
+    .gallery-slide.active img{
+        transform:scale(1.02);
+    }
+}
+
+.gallery-slide.active img{
+    transform:scale(1.07);
+}
+
+.gallery-arrow{
+    position:absolute;
+    top:50%;
+    z-index:5;
+    width:48px;
+    height:48px;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(255,255,255,.75);
+    border-radius:50%;
+    background:rgba(255,255,255,.55);
+    color:var(--ink);
+    font-size:25px;
+    line-height:1;
+    cursor:pointer;
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 10px 28px rgba(73,59,55,.16);
+    transform:translateY(-50%);
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+.gallery-arrow:hover{
+    transform:translateY(-50%) scale(1.08);
+    background:rgba(255,255,255,.78);
+    box-shadow:0 14px 30px rgba(73,59,55,.20);
+}
+
+.gallery-prev{
+    left:18px;
+}
+
+.gallery-next{
+    right:18px;
+}
+
+.gallery-dots{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:9px;
+    margin-top:22px;
+}
+
+.gallery-dot{
+    width:8px;
+    height:8px;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:rgba(217,130,139,.35);
+    cursor:pointer;
+    transition:
+        width .3s ease,
+        border-radius .3s ease,
+        background .3s ease;
+}
+
+.gallery-dot.active{
+    width:26px;
+    border-radius:999px;
+    background:var(--rose);
+}
+
+.gallery-hint{
+    margin-top:13px;
+    color:var(--light-text);
+    font:600 9px Arial,"Mukta",sans-serif;
+    letter-spacing:.18em;
+    text-align:center;
+    text-transform:uppercase;
+}
+
+
+/* =========================================================
+   VENUE
+========================================================= */
+
+.venue-content > .eyebrow,
+.venue-content > h2,
+.venue-content > .details,
+.venue-content > .map-btn{
+    opacity:0;
+    transform:translate3d(0,48px,0);
+    will-change:transform,opacity;
+}
+
+.venue.venue-animated .venue-content > .eyebrow{
+    animation:venueRise .85s cubic-bezier(.22,.61,.36,1) .10s forwards;
+}
+
+.venue.venue-animated .venue-content > h2{
+    animation:venueRise .85s cubic-bezier(.22,.61,.36,1) .26s forwards;
+}
+
+.venue.venue-animated .venue-content > .details{
+    animation:venueRise .85s cubic-bezier(.22,.61,.36,1) .42s forwards;
+}
+
+.venue.venue-animated .venue-content > .map-btn{
+    animation:venueRise .85s cubic-bezier(.22,.61,.36,1) .58s forwards;
+}
+
+@keyframes venueRise{
+    0%{
+        opacity:0;
+        transform:translate3d(0,48px,0);
+    }
+
+    65%{
+        opacity:1;
+        transform:translate3d(0,-4px,0);
+    }
+
+    100%{
+        opacity:1;
+        transform:translate3d(0,0,0);
+    }
+}
+
+@media(max-width:700px){
+
+    .gallery{
+        padding-left:12px;
+        padding-right:12px;
+    }
+
+    .gallery-carousel{
+        width:100%;
+        border-radius:24px;
+    }
+
+    .gallery-slide{
+        aspect-ratio:4/5;
+    }
+
+    .gallery-arrow{
+        width:40px;
+        height:40px;
+        font-size:21px;
+    }
+
+    .gallery-prev{
+        left:10px;
+    }
+
+    .gallery-next{
+        right:10px;
+    }
+
+    .gallery-dots{
+        margin-top:17px;
+    }
+
+    .gallery-hint{
+        font-size:8px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    .gallery-track,
+    .gallery-slide img,
+    .gallery-arrow,
+    .gallery-dot{
+        transition:none;
+    }
+
+    .gallery-slide.active img{
+        transform:scale(1);
+    }
+
+    .venue-content > .eyebrow,
+    .venue-content > h2,
+    .venue-content > .details,
+    .venue-content > .map-btn{
+        animation:none !important;
+        opacity:1;
+        transform:none;
+    }
+}
+
+.venue{
+    position:relative;
+
+    min-height:820px;
+
+    display:block;
+
+    padding:0;
+
+    background-color:#e9d9c9;
+
+    background-image:
+        url("assets/venue.webp");
+
+    background-size:cover;
+
+    background-position:center;
+
+    isolation:isolate;
+}
+
+.venue-content{
+    position:absolute;
+
+    z-index:10;
+
+    top:32px;
+    left:50%;
+
+    width:min(760px,calc(100% - 30px));
+
+    margin:0;
+
+    padding:0;
+
+    transform:translateX(-50%);
+
+    background:transparent;
+
+    border:none;
+
+    box-shadow:none;
+
+    text-align:center;
+
+    text-shadow:
+        0 2px 18px
+        rgba(255,255,255,.82);
+}
+
+.venue-content h2{
+    margin-bottom:20px;
+
+    font-size:
+        clamp(44px,6vw,76px);
+
+    font-weight:500;
+
+    line-height:1;
+}
+
+.venue-content > p{
+    max-width:500px;
+
+    color:#6d5b53;
+
+    font-size:17px;
+    line-height:1.8;
+}
+
+.details{
+    display:grid;
+
+    gap:12px;
+
+    margin:22px auto 20px;
+
+    justify-items:center;
+
+    text-align:center;
+}
+
+.detail{
+    font-size:15px;
+    line-height:1.45;
+    text-align:center;
+}
+
+.detail strong{
+    display:block;
+
+    margin-bottom:3px;
+
+    color:var(--rose);
+
+    font:
+        600 10px Arial,"Mukta",sans-serif;
+
+    letter-spacing:.16em;
+
+    text-transform:uppercase;
+}
+
+.map-btn{
+    position:relative;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:9px;
+
+    margin-top:2px;
+
+    padding:14px 25px;
+
+    border:1px solid rgba(255,255,255,.72);
+
+    border-radius:999px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.58),
+            rgba(255,250,241,.24)
+        );
+
+    color:#493b37;
+
+    font:
+        700 11px Arial,"Mukta",sans-serif;
+
+    letter-spacing:.10em;
+
+    text-transform:uppercase;
+
+    backdrop-filter:blur(14px) saturate(125%);
+
+    -webkit-backdrop-filter:blur(14px) saturate(125%);
+
+    box-shadow:
+        0 10px 28px rgba(73,59,55,.16),
+        inset 0 1px 0 rgba(255,255,255,.82),
+        inset 0 -1px 0 rgba(255,255,255,.20);
+
+    text-shadow:0 1px 8px rgba(255,255,255,.72);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+.map-btn::before{
+    content:"";
+
+    position:absolute;
+
+    inset:1px;
+
+    border-radius:inherit;
+
+    border:1px solid rgba(255,255,255,.28);
+
+    pointer-events:none;
+}
+
+.map-btn::after{
+    content:"↗";
+
+    font-size:14px;
+
+    line-height:1;
+
+    transform:translateY(-1px);
+}
+
+.map-btn:hover{
+    transform:translateY(-3px) scale(1.015);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.72),
+            rgba(255,250,241,.34)
+        );
+
+    box-shadow:
+        0 16px 34px rgba(73,59,55,.20),
+        inset 0 1px 0 rgba(255,255,255,.92),
+        inset 0 -1px 0 rgba(255,255,255,.24);
+}
+
+
+/* =========================================================
+   RSVP
+========================================================= */
+
+.rsvp{
+    background:
+        linear-gradient(
+            135deg,
+            #fff8f0,
+            #f9e7df
+        );
+}
+
+.rsvp-box{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+
+    max-width:760px;
+    margin:auto;
+    padding:65px 28px;
+
+    border:1px solid rgba(255,255,255,.82);
+    border-radius:35px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.72) 0%,
+            rgba(255,255,255,.48) 38%,
+            rgba(255,244,238,.34) 72%,
+            rgba(248,216,201,.26) 100%
+        );
+
+    backdrop-filter:blur(26px) saturate(175%);
+    -webkit-backdrop-filter:blur(26px) saturate(175%);
+
+    box-shadow:
+        0 34px 75px rgba(94,62,45,.20),
+        0 16px 34px rgba(94,62,45,.10),
+        0 5px 12px rgba(94,62,45,.06),
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 0 -1px 0 rgba(200,155,85,.14),
+        inset 0 0 0 1px rgba(255,255,255,.24);
+
+    filter:drop-shadow(0 22px 24px rgba(88,62,48,.12));
+
+    transform-style:preserve-3d;
+    will-change:transform,box-shadow;
+
+    text-align:center;
+
+    transition:
+        transform .35s cubic-bezier(.22,.61,.36,1),
+        box-shadow .35s ease,
+        filter .35s ease;
+}
+
+.rsvp-box::before{
+    content:"";
+    position:absolute;
+
+    top:-70%;
+    left:-85%;
+
+    width:52%;
+    height:240%;
+
+    z-index:0;
+    pointer-events:none;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(255,255,255,.06) 28%,
+            rgba(255,255,255,.78) 50%,
+            rgba(255,255,255,.10) 72%,
+            transparent 100%
+        );
+
+    transform:rotate(18deg) translateX(-20%);
+    opacity:0;
+
+    animation:
+        rsvpGlassSweep 5.8s ease-in-out infinite;
+}
+
+.rsvp-box::after{
+    content:"";
+    position:absolute;
+    inset:1px;
+
+    z-index:0;
+    pointer-events:none;
+
+    border-radius:34px;
+    border:1px solid rgba(255,255,255,.40);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.42) 0%,
+            rgba(255,255,255,.10) 25%,
+            transparent 48%,
+            rgba(255,255,255,.08) 72%,
+            rgba(255,255,255,.26) 100%
+        );
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.72),
+        inset 0 0 28px rgba(255,255,255,.12);
+}
+
+.rsvp-box > *{
+    position:relative;
+    z-index:1;
+}
+
+.rsvp-box:hover{
+    transform:translateY(-6px) translateZ(8px);
+    box-shadow:
+        0 42px 85px rgba(94,62,45,.22),
+        0 18px 38px rgba(94,62,45,.11),
+        0 6px 14px rgba(94,62,45,.06),
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 0 -1px 0 rgba(200,155,85,.16),
+        inset 0 0 0 1px rgba(255,255,255,.30);
+    filter:drop-shadow(0 26px 28px rgba(88,62,48,.15));
+}
+
+@keyframes rsvpGlassSweep{
+    0%,42%{
+        transform:translateX(-20%) rotate(18deg);
+        opacity:0;
+    }
+
+    50%{
+        opacity:.95;
+    }
+
+    72%,100%{
+        transform:translateX(390%) rotate(18deg);
+        opacity:0;
+    }
+}
+
+.rsvp-box h2{
+    margin-bottom:15px;
+
+    font-size:
+        clamp(43px,6vw,72px);
+
+    font-weight:500;
+}
+
+.rsvp-box > p{
+    color:var(--light-text);
+
+    line-height:1.8;
+}
+
+.rsvp-form{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:14px;
+
+    margin-top:30px;
+
+    text-align:left;
+}
+
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea{
+    width:100%;
+
+    padding:15px 16px;
+
+    border:
+        1px solid rgba(115,90,76,.2);
+
+    border-radius:14px;
+
+    outline:none;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.78),
+            rgba(255,255,255,.52)
+        );
+
+    color:var(--ink);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.78),
+        0 4px 12px rgba(94,62,45,.04);
+
+    backdrop-filter:blur(10px) saturate(135%);
+    -webkit-backdrop-filter:blur(10px) saturate(135%);
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus{
+    border-color:
+        rgba(217,130,139,.65);
+
+    background:rgba(255,255,255,.84);
+
+    box-shadow:
+        0 0 0 3px rgba(217,130,139,.08),
+        inset 0 1px 0 rgba(255,255,255,.90),
+        0 8px 18px rgba(94,62,45,.06);
+}
+
+.rsvp-form textarea{
+    grid-column:1/-1;
+
+    min-height:100px;
+
+    resize:vertical;
+}
+
+.rsvp-form button{
+    grid-column:1/-1;
+
+    border:0;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    background:var(--rose);
+
+    color:white;
+
+    cursor:pointer;
+
+    font:
+        600 12px Arial,"Mukta",sans-serif;
+
+    letter-spacing:.1em;
+
+    text-transform:uppercase;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.rsvp-form button:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(217,130,139,.30);
+}
+
+#rsvpMsg{
+    display:none;
+
+    margin-top:15px;
+
+    color:var(--sage);
+
+    font-size:14px;
+}
+
+
+/* =========================================================
+   COUNTDOWN
+========================================================= */
+
+.countdown{
+    background:
+        linear-gradient(
+            135deg,
+            #fffaf1,
+            #f8e3d9
+        );
+    text-align:center;
+    overflow:hidden;
+}
+
+.countdown-wrap{
+    width:min(980px,94%);
+    margin:auto;
+    padding:10px 0;
+}
+
+.countdown-title{
+    margin-bottom:12px;
+    font-size:clamp(38px,5.5vw,68px);
+    font-weight:500;
+    line-height:1;
+    white-space:nowrap;
+    letter-spacing:-.02em;
+}
+
+.countdown-copy{
+    max-width:420px;
+    margin:0 auto 38px;
+    color:var(--light-text);
+    font-size:15px;
+    line-height:1.6;
+}
+
+.countdown-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+    max-width:780px;
+    margin:0 auto;
+}
+
+.countdown-item{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    padding:28px 15px 24px;
+    border:1px solid rgba(255,255,255,.78);
+    border-radius:24px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.68) 0%,
+            rgba(255,255,255,.34) 42%,
+            rgba(248,216,201,.26) 100%
+        );
+    box-shadow:
+        0 18px 45px rgba(94,62,45,.13),
+        inset 0 1px 0 rgba(255,255,255,.95),
+        inset 0 -1px 0 rgba(200,155,85,.16);
+    backdrop-filter:blur(14px) saturate(135%);
+    -webkit-backdrop-filter:blur(14px) saturate(135%);
+}
+
+.countdown-item::before{
+    content:"";
+    position:absolute;
+    inset:1px;
+    z-index:-1;
+    border-radius:23px;
+    background:
+        linear-gradient(
+            118deg,
+            rgba(255,255,255,.72) 0%,
+            rgba(255,255,255,.18) 30%,
+            transparent 52%,
+            rgba(255,255,255,.30) 100%
+        );
+    pointer-events:none;
+}
+
+.countdown-item::after{
+    content:"";
+    position:absolute;
+    top:-55%;
+    left:-70%;
+    width:55%;
+    height:210%;
+    z-index:0;
+    background:linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255,255,255,.08) 35%,
+        rgba(255,255,255,.62) 50%,
+        rgba(255,255,255,.08) 65%,
+        transparent 100%
+    );
+    transform:rotate(18deg);
+    pointer-events:none;
+    animation:countdownShine 4.8s ease-in-out infinite;
+}
+
+.countdown-number,
+.countdown-label{
+    position:relative;
+    z-index:1;
+}
+
+@keyframes countdownShine{
+    0%,45%{
+        transform:translateX(-20%) rotate(18deg);
+        opacity:0;
+    }
+    55%{
+        opacity:.9;
+    }
+    78%,100%{
+        transform:translateX(360%) rotate(18deg);
+        opacity:0;
+    }
+}
+
+.countdown-number{
+    display:block;
+    color:var(--ink);
+    font-size:clamp(42px,6vw,70px);
+    font-weight:500;
+    line-height:1;
+}
+
+.countdown-label{
+    display:block;
+    margin-top:10px;
+    color:var(--rose);
+    font:600 10px Arial,"Mukta",sans-serif;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+}
+
+.countdown-heart{
+    margin-top:30px;
+    color:var(--rose);
+    font-size:20px;
+    font-style:italic;
+}
+
+@media(max-width:600px){
+    .countdown{
+        padding:75px 15px;
+    }
+
+    .countdown-wrap{
+        width:100%;
+    }
+
+    .countdown-title{
+        font-size:clamp(34px,10vw,48px);
+        white-space:nowrap;
+        letter-spacing:-.025em;
+    }
+
+    .countdown-copy{
+        max-width:300px;
+        margin-bottom:28px;
+        font-size:13px;
+        line-height:1.5;
+    }
+
+    .countdown-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
+        max-width:360px;
+    }
+
+    .countdown-item{
+        padding:23px 10px 20px;
+        border-radius:20px;
+    }
+
+    .countdown-number{
+        font-size:clamp(38px,12vw,52px);
+    }
+
+    .countdown-label{
+        margin-top:8px;
+        font-size:8px;
+        letter-spacing:.14em;
+    }
+
+    .countdown-heart{
+        margin-top:24px;
+        font-size:18px;
+    }
+}
+
+/* =========================================================
+   ADD TO CALENDAR
+========================================================= */
+
+.calendar-cta{
+    margin-top:44px;
+    text-align:center;
+}
+
+.calendar-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    padding:15px 28px;
+
+    border:1px solid rgba(200,155,85,.65);
+    border-radius:999px;
+
+    background:linear-gradient(135deg, rgba(255,253,249,.95), rgba(248,216,201,.55));
+    box-shadow:0 12px 28px rgba(94,62,45,.12);
+
+    color:var(--ink);
+    font:600 12px Arial,"Mukta",sans-serif;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+
+    cursor:pointer;
+    transition:transform .3s ease, box-shadow .3s ease;
+}
+
+.calendar-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 18px 34px rgba(94,62,45,.16);
+}
+
+.calendar-btn:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+}
+
+.calendar-note{
+    margin-top:14px;
+    color:var(--light-text);
+    font-size:13px;
+    font-style:italic;
+}
+
+@media(max-width:600px){
+    .calendar-cta{ margin-top:34px; }
+    .calendar-btn{ padding:14px 20px; font-size:10.5px; letter-spacing:.1em; }
+    .calendar-note{ max-width:280px; margin-left:auto; margin-right:auto; font-size:12px; }
+}
+
+footer{
+    position:relative;
+
+    padding:60px 20px 56px;
+
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255,250,241,.55), transparent 60%),
+        linear-gradient(180deg, #ecd3c7 0%, #e3c1b3 100%);
+
+    text-align:center;
+
+    overflow:hidden;
+}
+
+/* thin gold rule along the top edge */
+footer::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:50%;
+    width:min(420px,70%);
+    height:1px;
+    transform:translateX(-50%);
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.footer-ornament{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+
+    color:var(--gold);
+    font-size:16px;
+}
+
+.footer-ornament span{
+    width:56px;
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold));
+}
+
+.footer-ornament span:last-child{
+    background:linear-gradient(90deg, var(--gold), transparent);
+}
+
+.footer-crest{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+
+    width:96px;
+    height:96px;
+
+    margin:22px auto 18px;
+
+    border:1px solid rgba(200,155,85,.7);
+    border-radius:50%;
+
+    background:rgba(255,253,249,.45);
+
+    box-shadow:
+        0 0 0 6px rgba(255,253,249,.25),
+        0 0 0 7px rgba(200,155,85,.35),
+        0 14px 30px rgba(94,62,45,.12);
+
+    color:var(--ink);
+    font-size:32px;
+    line-height:1;
+}
+
+.footer-crest em{
+    color:var(--rose);
+    font-size:22px;
+}
+
+.footer-blessing{
+    color:var(--gold);
+
+    font-size:22px;
+    letter-spacing:.08em;
+}
+
+.footer-thanks{
+    max-width:420px;
+
+    margin:14px auto 0;
+
+    color:#6d5b53;
+
+    font-size:15px;
+    font-style:italic;
+    line-height:1.7;
+}
+
+.footer-tag{
+    display:inline-block;
+
+    margin-top:22px;
+    padding:8px 18px;
+
+    border:1px solid rgba(217,130,139,.45);
+    border-radius:999px;
+
+    color:var(--rose);
+
+    font:600 11px Arial,"Mukta",sans-serif;
+    letter-spacing:.14em;
+}
+
+@media(max-width:600px){
+    footer{
+        padding:50px 18px 46px;
+    }
+
+    .footer-crest{
+        width:84px;
+        height:84px;
+        font-size:28px;
+    }
+
+    .footer-thanks{
+        max-width:300px;
+        font-size:13.5px;
+    }
+}
+
+
+/* =========================================================
+   MUSIC TOGGLE
+========================================================= */
+
+.music-toggle{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:200;
+
+    width:46px;
+    height:46px;
+
+    display:grid;
+    place-items:center;
+
+    padding:0;
+
+    border:1px solid rgba(255,255,255,.78);
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.70),
+            rgba(255,250,241,.40)
+        );
+
+    color:var(--ink);
+    cursor:pointer;
+
+    backdrop-filter:blur(14px) saturate(150%);
+    -webkit-backdrop-filter:blur(14px) saturate(150%);
+
+    box-shadow:
+        0 10px 26px rgba(94,62,45,.18),
+        inset 0 1px 0 rgba(255,255,255,.95),
+        inset 0 -1px 0 rgba(200,155,85,.12);
+
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transform:translateY(-10px) scale(.9);
+
+    transition:
+        opacity .6s ease,
+        visibility .6s,
+        transform .35s cubic-bezier(.22,.61,.36,1),
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+.music-toggle.is-visible{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transform:translateY(0) scale(1);
+}
+
+.music-toggle:hover{
+    transform:translateY(-2px) scale(1.06);
+    box-shadow:
+        0 14px 32px rgba(94,62,45,.22),
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 0 -1px 0 rgba(200,155,85,.16);
+}
+
+.music-toggle:focus-visible{
+    outline:2px solid var(--rose);
+    outline-offset:3px;
+}
+
+.music-toggle svg{
+    position:relative;
+    z-index:1;
+    display:block;
+    width:20px;
+    height:20px;
+    transition:opacity .3s ease;
+}
+
+.music-toggle .music-slash{
+    position:absolute;
+    top:50%;
+    left:50%;
+    z-index:2;
+
+    width:24px;
+    height:1.6px;
+
+    border-radius:2px;
+    background:var(--rose);
+
+    transform:translate(-50%,-50%) rotate(-45deg) scaleX(0);
+    transform-origin:center center;
+
+    opacity:0;
+    pointer-events:none;
+
+    transition:
+        transform .32s cubic-bezier(.22,.61,.36,1),
+        opacity .32s ease;
+}
+
+.music-toggle.is-muted .music-slash{
+    transform:translate(-50%,-50%) rotate(-45deg) scaleX(1);
+    opacity:1;
+}
+
+.music-toggle.is-muted svg{
+    opacity:.5;
+}
+
+.music-toggle.is-visible:not(.is-muted)::after{
+    content:"";
+    position:absolute;
+    inset:-4px;
+    border-radius:50%;
+    border:1px solid rgba(217,130,139,.4);
+    animation:musicPulse 2.6s ease-out infinite;
+    pointer-events:none;
+}
+
+@keyframes musicPulse{
+    0%{transform:scale(.9);opacity:.75;}
+    70%{transform:scale(1.22);opacity:0;}
+    100%{transform:scale(1.22);opacity:0;}
+}
+
+@media(max-width:700px){
+    .music-toggle{
+        top:14px;
+        right:14px;
+        width:42px;
+        height:42px;
+    }
+
+    .music-toggle svg{
+        width:18px;
+        height:18px;
+    }
+
+    .music-toggle .music-slash{
+        width:22px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    .music-toggle,
+    .music-toggle svg,
+    .music-toggle .music-slash{
+        transition:none;
+    }
+
+    .music-toggle.is-visible:not(.is-muted)::after{
+        animation:none;
+    }
+}
+
+
+/* =========================================================
+   REVEAL
+========================================================= */
+
+.reveal{
+    opacity:0;
+
+    transform:translateY(35px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.reveal.visible{
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media(max-width:1000px){
+
+    .events-grid{
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+
+        gap:24px;
+    }
+
+    /* odd number of events: centre the last card on its own row */
+    .events-grid > .event-card:last-child:nth-child(odd){
+        grid-column:1 / -1;
+        justify-self:center;
+    }
+
+    .event-card{
+        width:min(100%, 420px);
+        aspect-ratio:1.75 / 1;
+        height:auto;
+        min-height:0;
+    }
+
+    .hero-couple{
+        height:86%;
+        top:53%;
+    }
+
+    .hero-flowers{
+        height:106%;
+        top:52%;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:700px){
+
+    .hero{
+        height:100vh;
+        height:100svh;
+
+        min-height:0;
+
+        width:100%;
+
+        overflow:hidden;
+    }
+
+    .hero-bg{
+        width:112%;
+        height:112%;
+
+        top:-6%;
+        left:-6%;
+
+        object-fit:cover;
+
+        object-position:center center;
+
+        transform:
+            translate3d(0,0,0)
+            scale(1.015);
+    }
+
+    .hero-couple{
+        width:auto;
+
+        height:86%;
+
+        max-width:none;
+        max-height:none;
+
+        top:53%;
+        left:50%;
+
+        transform:
+            translate3d(-50%,-50%,0)
+            scale(1);
+
+        object-fit:contain;
+    }
+
+    .hero-flowers{
+        width:auto;
+
+        height:108%;
+
+        max-width:none;
+        max-height:none;
+
+        top:52%;
+        left:50%;
+
+        transform:
+            translate3d(-50%,-50%,0)
+            scale(1);
+
+        object-fit:contain;
+    }
+
+    .hero-content{
+        padding:
+            30px 16px 20px;
+    }
+
+    .hero-kicker{
+        margin-bottom:15px;
+
+        font-size:8px;
+
+        letter-spacing:.27em;
+    }
+
+    .hero h1{
+        font-size:
+            clamp(48px,15.5vw,75px);
+
+        line-height:.82;
+    }
+
+    .hero-and{
+        margin:8px 0;
+
+        font-size:18px;
+    }
+
+    .hero-date{
+        margin-top:14px;
+
+        font-size:14px;
+
+        letter-spacing:.12em;
+    }
+
+    .hero-sub{
+        max-width:320px;
+
+        margin-top:13px;
+
+        font-size:12.5px;
+
+        line-height:1.6;
+    }
+
+    .scroll-cue{
+        bottom:14px;
+
+        font-size:7px;
+    }
+
+    .venue{
+        min-height:720px;
+
+        align-items:flex-start;
+        justify-content:center;
+
+        padding-top:0 !important;
+        padding-bottom:80px;
+
+        background-position:62% center;
+    }
+
+    .venue-content{
+        top:24px;
+        left:50%;
+
+        width:calc(100% - 24px);
+
+        padding:20px;
+
+        text-align:center;
+    }
+
+    .venue-content h2{
+        margin-bottom:14px;
+    }
+
+    .details{
+        gap:10px;
+        margin:18px auto 17px;
+    }
+
+    .map-btn{
+        padding:13px 21px;
+        font-size:10px;
+    }
+
+    .events-grid{
+        grid-template-columns:1fr;
+
+        gap:20px;
+    }
+
+    .event-card{
+        width:min(100%, 420px);
+        aspect-ratio:1.75 / 1;
+        height:auto;
+        min-height:0;
+        justify-content:center;
+        gap:10px;
+        padding:28px 24px;
+
+        margin:0 auto;
+    }
+
+    .event-card .event-icon{
+        position:static;
+        transform:none;
+        margin:0 auto;
+        width:40px;
+        height:40px;
+        font-size:18px;
+        flex-shrink:0;
+    }
+
+    .event-card .event-content{
+        min-height:0;
+        justify-content:center;
+    }
+
+}
+
+
+@media(max-width:390px){
+
+    .parents-heading .section-title{
+        font-size:31px;
+    }
+
+    .rsvp-box h2{
+        font-size:32px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media(max-width:390px){
+
+    .hero{
+        height:100vh;
+        height:100svh;
+
+        min-height:0;
+    }
+
+    .hero-couple{
+        height:82%;
+
+        top:54%;
+    }
+
+    .hero-flowers{
+        height:104%;
+
+        top:52%;
+    }
+
+    .hero-content{
+        padding-top:67px;
+    }
+
+    .hero-kicker{
+        margin-bottom:12px;
+
+        font-size:7px;
+
+        letter-spacing:.22em;
+    }
+
+    .hero h1{
+        font-size:
+            clamp(44px,14.5vw,58px);
+
+        line-height:.82;
+    }
+
+    .hero-and{
+        margin:6px 0;
+
+        font-size:16px;
+    }
+
+    .hero-date{
+        margin-top:11px;
+
+        font-size:12px;
+
+        letter-spacing:.11em;
+    }
+
+    .hero-sub{
+        max-width:280px;
+
+        margin-top:10px;
+
+        font-size:11px;
+
+        line-height:1.55;
+    }
+
+    .scroll-cue{
+        bottom:11px;
+
+        font-size:6px;
+    }
+
+    .event-card{
+        width:min(100%, 340px);
+        aspect-ratio:1.75 / 1;
+        height:auto;
+        min-height:0;
+    }
+
+    .event-icon{
+        width:38px;
+        height:38px;
+
+        top:29px;
+        font-size:18px;
+    }
+
+    .event-content{
+        min-height:70px;
+        padding-top:8px;
+        transform:translateZ(20px);
+    }
+
+    .event-card h3{
+        margin-bottom:9px;
+        font-size:23px;
+        line-height:1.1;
+    }
+
+    .event-date{
+        font-size:8px;
+        letter-spacing:.12em;
+        gap:2px;
+    }
+
+    .event-time{
+        font-size:8px;
+        letter-spacing:.10em;
+    }
+
+}
+
+
+/* =========================================================
+   TALL MOBILE
+========================================================= */
+
+@media(
+    min-width:391px
+) and (
+    max-width:700px
+) and (
+    min-height:800px
+){
+
+    .hero-couple{
+        height:88%;
+
+        top:53%;
+    }
+
+    .hero-flowers{
+        height:109%;
+
+        top:52%;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL TABLETS
+========================================================= */
+
+@media(
+    min-width:701px
+) and (
+    max-width:900px
+){
+
+    .hero-couple{
+        height:86%;
+
+        top:53%;
+    }
+
+    .hero-flowers{
+        height:106%;
+
+        top:52%;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE HEADING + SUBTEXT REFINEMENT
+========================================================= */
+
+@media(max-width:700px){
+
+    .parents-heading .section-title{
+        white-space:nowrap;
+        font-size:clamp(30px,8.8vw,36px);
+        line-height:1;
+    }
+
+    .parents-heading .section-copy{
+        max-width:330px;
+        margin-bottom:32px;
+        font-size:13px;
+        line-height:1.65;
+    }
+
+    .rsvp-box h2{
+        white-space:nowrap;
+        font-size:clamp(31px,9vw,38px);
+        line-height:1;
+    }
+
+    .rsvp-box > p{
+        max-width:290px;
+        margin-left:auto;
+        margin-right:auto;
+        font-size:13px;
+        line-height:1.65;
+    }
+
+}
+
+/* =========================================================
+   RSVP MOBILE
+========================================================= */
+
+@media(max-width:600px){
+
+    .rsvp-form{
+        grid-template-columns:1fr;
+    }
+
+    .rsvp-form textarea,
+    .rsvp-form button{
+        grid-column:auto;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .rsvp-box{
+        width:100%;
+        max-width:360px;
+
+        padding:48px 20px 42px;
+        border-radius:28px;
+
+        background:
+            linear-gradient(
+                145deg,
+                rgba(255,255,255,.74) 0%,
+                rgba(255,255,255,.50) 45%,
+                rgba(248,216,201,.30) 100%
+            );
+
+        backdrop-filter:blur(20px) saturate(165%);
+        -webkit-backdrop-filter:blur(20px) saturate(165%);
+
+        box-shadow:
+            0 28px 58px rgba(94,62,45,.18),
+            0 12px 26px rgba(94,62,45,.09),
+            inset 0 1px 0 rgba(255,255,255,1),
+            inset 0 -1px 0 rgba(200,155,85,.12),
+            inset 0 0 0 1px rgba(255,255,255,.24);
+
+        filter:drop-shadow(0 18px 22px rgba(88,62,48,.11));
+    }
+
+    .rsvp-box::after{
+        border-radius:27px;
+    }
+
+    .rsvp-box:hover{
+        transform:translateY(-3px);
+        box-shadow:
+            0 32px 64px rgba(94,62,45,.20),
+            0 14px 28px rgba(94,62,45,.09),
+            inset 0 1px 0 rgba(255,255,255,1),
+            inset 0 -1px 0 rgba(200,155,85,.14);
+        filter:drop-shadow(0 20px 24px rgba(88,62,48,.13));
+    }
+
+    .rsvp-form{
+        gap:12px;
+        margin-top:26px;
+    }
+
+    .rsvp-form input,
+    .rsvp-form select,
+    .rsvp-form textarea{
+        padding:14px 14px;
+        border-radius:13px;
+        font-size:14px;
+    }
+
+    .rsvp-form textarea{
+        min-height:92px;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCE MOTION
+========================================================= */
+
+@media(prefers-reduced-motion:reduce){
+
+    .rsvp-box{
+        transition:none;
+    }
+
+    .rsvp-box::before{
+        animation:none;
+        opacity:0;
+    }
+
+    html{
+        scroll-behavior:auto;
+    }
+
+    .reveal{
+        opacity:1;
+
+        transform:none;
+
+        transition:none;
+    }
+
+    .event-card{
+        transition:none;
+    }
+
+    .parent-card{
+        transition:none;
+    }
+
+}
+
+
+@media(prefers-reduced-motion:reduce){
+    .countdown-item::after{
+        animation:none;
+        opacity:0;
+    }
+}
+
+
+/* EVENTS SUBTEXT SIZE */
+.events .section-copy{
+    font-size:14px;
+    line-height:1.6;
+    max-width:560px;
+}
+
+@media(max-width:700px){
+    .events .section-copy{
+        font-size:12px;
+        line-height:1.5;
+        max-width:310px;
+    }
+}
+
+
+/* =========================================================
+   DESKTOP OPTIMIZATION
+   ========================================================= */
+@media(min-width:1001px){
+
+    .section{
+        padding:120px 32px;
+    }
+
+    .container{
+        width:min(1180px,94%);
+    }
+
+    .section-title{
+        font-size:clamp(52px,5vw,72px);
+    }
+
+    .section-copy{
+        max-width:720px;
+        margin-bottom:48px;
+        font-size:17px;
+        line-height:1.75;
+    }
+
+    .hero{
+        min-height:760px;
+    }
+
+    .hero-couple{
+        height:74%;
+        top:64%;
+    }
+
+    .hero-flowers{
+        height:108%;
+        top:54%;
+    }
+
+    .hero-content{
+        padding-top:42px;
+    }
+
+    .hero-content-inner{
+        width:min(900px,92vw);
+    }
+
+    .hero-kicker{
+        margin-bottom:14px;
+        font-size:12px;
+        letter-spacing:.36em;
+    }
+
+    .hero h1{
+        font-size:clamp(58px,6.2vw,88px);
+        line-height:.84;
+    }
+
+    .hero-and{
+        margin:12px 0;
+        font-size:25px;
+    }
+
+    .hero-date{
+        margin-top:20px;
+        font-size:19px;
+    }
+
+    .hero-sub{
+        max-width:560px;
+        margin-top:20px;
+        font-size:16px;
+        line-height:1.75;
+    }
+
+    .scroll-cue{
+        bottom:26px;
+    }
+
+    .parents{
+        padding-top:125px;
+        padding-bottom:125px;
+    }
+
+    .parents-heading{
+        max-width:820px;
+        margin-bottom:52px;
+    }
+
+    .parents-heading .section-copy{
+        max-width:620px;
+    }
+
+    .parents-grid{
+        grid-template-columns:repeat(2,minmax(0,430px));
+        gap:34px;
+        max-width:900px;
+    }
+
+    .parent-card{
+        min-height:255px;
+        padding:30px 34px 26px;
+        border-radius:30px;
+    }
+
+    .parent-symbol{
+        width:54px;
+        height:54px;
+        margin-bottom:13px;
+        font-size:20px;
+    }
+
+    .parent-card h3{
+        margin-bottom:13px;
+        font-size:36px;
+    }
+
+    .parent-names{
+        gap:6px;
+    }
+
+    .parent-name{
+        font-size:16px;
+        line-height:1.45;
+    }
+
+    .parent-divider{
+        margin-top:15px;
+    }
+
+    .events{
+        padding-top:120px;
+        padding-bottom:120px;
+    }
+
+    .events .container{
+        width:min(1180px,94%);
+    }
+
+    .events-grid{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:24px;
+        max-width:960px;
+        margin:0 auto;
+    }
+
+    .event-card{
+        aspect-ratio:4 / 5;
+        justify-content:center;
+        gap:14px;
+        padding:36px 26px;
+    }
+
+    .event-icon{
+        position:static;
+        transform:none;
+        margin:0 auto;
+        width:48px;
+        height:48px;
+        font-size:21px;
+    }
+
+    .event-content{
+        min-height:0;
+        justify-content:center;
+    }
+
+    .event-card h3{
+        margin-bottom:11px;
+        font-size:27px;
+    }
+
+    .event-date{
+        gap:4px;
+        font-size:10px;
+    }
+
+    .gallery{
+        padding-top:125px;
+        padding-bottom:125px;
+    }
+
+    .gallery-heading{
+        margin-bottom:46px;
+    }
+
+    .gallery-carousel{
+        width:min(1060px,94%);
+        border-radius:36px;
+    }
+
+    .gallery-slide{
+        aspect-ratio:16 / 9;
+    }
+
+    .gallery-arrow{
+        width:52px;
+        height:52px;
+        font-size:27px;
+    }
+
+    .gallery-prev{
+        left:20px;
+    }
+
+    .gallery-next{
+        right:20px;
+    }
+
+    .gallery-dots{
+        margin-top:24px;
+    }
+
+    .gallery-hint{
+        margin-top:14px;
+        font-size:9px;
+    }
+
+    .venue{
+        min-height:860px;
+        background-position:center center;
+    }
+
+    .venue-content{
+        top:44px;
+        width:min(820px,calc(100% - 60px));
+    }
+
+    .venue-content h2{
+        margin-bottom:22px;
+        font-size:clamp(52px,5.5vw,78px);
+    }
+
+    .venue-content > p{
+        max-width:560px;
+        font-size:18px;
+        line-height:1.8;
+    }
+
+    .details{
+        gap:14px;
+        margin:24px auto 22px;
+    }
+
+    .detail{
+        font-size:16px;
+    }
+
+    .map-btn{
+        padding:15px 28px;
+        font-size:11px;
+    }
+
+    .rsvp{
+        padding-top:125px;
+        padding-bottom:125px;
+    }
+
+    .rsvp-box{
+        max-width:820px;
+        padding:72px 48px 68px;
+        border-radius:36px;
+    }
+
+    .rsvp-box h2{
+        font-size:clamp(50px,5.5vw,74px);
+        margin-bottom:17px;
+    }
+
+    .rsvp-box > p{
+        font-size:16px;
+        line-height:1.75;
+    }
+
+    .rsvp-form{
+        gap:16px;
+        margin-top:32px;
+    }
+
+    .rsvp-form input,
+    .rsvp-form select,
+    .rsvp-form textarea{
+        padding:16px 17px;
+        border-radius:15px;
+        font-size:15px;
+    }
+
+    .rsvp-form textarea{
+        min-height:110px;
+    }
+
+    .rsvp-form button{
+        padding:17px;
+        border-radius:15px;
+    }
+
+    .countdown{
+        padding-top:120px;
+        padding-bottom:120px;
+    }
+
+    .countdown-wrap{
+        width:min(1060px,94%);
+    }
+
+    .countdown-title{
+        margin-bottom:14px;
+        font-size:clamp(52px,5.5vw,72px);
+    }
+
+    .countdown-copy{
+        max-width:500px;
+        margin-bottom:42px;
+        font-size:16px;
+        line-height:1.7;
+    }
+
+    .countdown-grid{
+        max-width:900px;
+        gap:22px;
+    }
+
+    .countdown-item{
+        padding:30px 18px 26px;
+        border-radius:26px;
+    }
+
+    .countdown-number{
+        font-size:clamp(48px,5vw,72px);
+    }
+
+    .countdown-label{
+        margin-top:11px;
+        font-size:10px;
+    }
+
+    .countdown-heart{
+        margin-top:32px;
+        font-size:21px;
+    }
+
+    footer{
+        padding:70px 32px 64px;
+    }
+}
+
+
+/* REMOVE BLUE TAP HIGHLIGHT FROM ENTIRE WEBSITE */
+
+*,
+*::before,
+*::after {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+/* Remove unwanted blue selection highlight */
+html,
+body {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: transparent;
+    color: inherit;
+}
+
+::-moz-selection {
+    background: transparent;
+    color: inherit;
+}
+
+
+/* =========================================================
+   MARATHI TYPOGRAPHY
+   Wide letter-spacing breaks the Devanagari head-line
+   (शिरोरेखा), and tiny sizes are hard to read, so labels get
+   tighter spacing, slightly larger text and taller lines.
+   ========================================================= */
+
+.eyebrow,
+.intro-names-kicker,
+.intro-cue-label,
+.hero-kicker,
+.scroll-cue,
+.parent-name strong,
+.event-date,
+.event-time,
+.gallery-hint,
+.detail strong,
+.map-btn,
+.rsvp-form button,
+.countdown-label,
+.calendar-btn{
+    letter-spacing:.03em;
+}
+
+.intro-cue-text{ margin-right:0; }
+
+.eyebrow{ font-size:14px; }
+.intro-names-kicker{ font-size:13px; }
+.intro-cue-label{ font-size:14px; }
+.hero-kicker{ font-size:15px; }
+.scroll-cue{ font-size:12px; }
+.parent-name strong{ font-size:13px; }
+.event-date,
+.event-time{ font-size:14px; }
+.gallery-hint{ font-size:12px; }
+.detail strong{ font-size:13px; }
+.map-btn{ font-size:14px; }
+.rsvp-form button{ font-size:15px; }
+.countdown-label{ font-size:14px; }
+.calendar-btn{ font-size:14px; }
+
+.intro-names-title{ line-height:1.3; }
+.hero h1{ line-height:1.05; }
+.section-title{ line-height:1.25; }
+.parent-card h3,
+.event-card h3{ line-height:1.3; }
+.venue-content h2,
+.rsvp-box h2,
+.countdown-title{ line-height:1.2; }
+.footer-blessing{ letter-spacing:.02em; }
+
+.parents-heading .section-title,
+.rsvp-box h2,
+.countdown-title{ white-space:normal; }
+
+@media(max-width:700px){
+    .intro-names-kicker{ font-size:12px; letter-spacing:.03em; }
+    .intro-cue-label{ font-size:13px; letter-spacing:.03em; }
+    .hero-kicker{ font-size:12px; letter-spacing:.03em; }
+    .scroll-cue{ font-size:11px; }
+    .map-btn{ font-size:13px; }
+    .gallery-hint{ font-size:11px; }
+    .hero h1{ line-height:1.05; }
+}
+
+@media(max-width:600px){
+    .countdown-label{ font-size:12px; letter-spacing:.03em; }
+    .calendar-btn{ font-size:13px; letter-spacing:.03em; }
+}
+
+@media(max-width:390px){
+    .hero-kicker{ font-size:11px; letter-spacing:.03em; }
+    .scroll-cue{ font-size:10px; }
+    .event-date,
+    .event-time{ font-size:12px; letter-spacing:.03em; }
+    .hero h1{ line-height:1.05; }
+}
+
+@media(min-width:1001px){
+    .hero-kicker{ font-size:15px; letter-spacing:.03em; }
+    .event-date{ font-size:14px; }
+    .map-btn{ font-size:14px; }
+    .countdown-label{ font-size:14px; }
+    .gallery-hint{ font-size:12px; }
+    .hero h1{ line-height:1.05; }
+}
+
+/* Remove default blue focus outline */
+button:focus,
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+}
+
+/* Remove blue highlight from clickable images */
+img,
+a,
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+</style>
+</head>
+
+
+<body class="intro-active">
+
+<script>
+    if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+    }
+    window.scrollTo(0, 0);
+</script>
+
+
+<!-- =========================================================
+     BACKGROUND MUSIC
+========================================================= -->
+
+<audio
+    id="bgMusic"
+    src="audio/music1.mpeg"
+    loop
+    preload="auto"
+></audio>
+
+<button
+    class="music-toggle"
+    id="musicToggle"
+    type="button"
+    aria-label="संगीत सुरू करा"
+    aria-pressed="false"
+>
+    <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+    >
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+    </svg>
+
+    <span class="music-slash" aria-hidden="true"></span>
+</button>
+
+
+<!-- =========================================================
+     INTRO — STANDALONE FIRST PAGE  (TAP TO ENTER)
+========================================================= -->
+
+<section class="intro" id="intro">
+
+    <img
+        src="assets/skybg.webp"
+        class="intro-sky"
+        alt=""
+        aria-hidden="true"
+    >
+
+    <div
+        class="intro-names"
+        id="introNames"
+        aria-hidden="true"
+    >
+        <div class="intro-plaque">
+            <svg class="intro-lotus" viewBox="0 0 40 20" fill="none" aria-hidden="true">
+                <path d="M20 2 C17 8, 17 14, 20 18 C23 14, 23 8, 20 2Z" fill="#c89b55"/>
+                <path d="M18 16 C12 15, 10 10, 12 6 C16 9, 17 13, 18 16Z" fill="#d9828b" fill-opacity="0.8"/>
+                <path d="M22 16 C28 15, 30 10, 28 6 C24 9, 23 13, 22 16Z" fill="#d9828b" fill-opacity="0.8"/>
+                <path d="M4 16 Q11 14 16 17 M24 17 Q29 14 36 16" stroke="#c89b55" stroke-width="0.9" stroke-linecap="round"/>
+            </svg>
+
+            <div class="intro-names-kicker">
+                दोन्ही कुटुंबांच्या साक्षीने
+            </div>
+
+            <div class="intro-names-title">
+                सुशांत <span>&amp;</span> अंकिता
+            </div>
+
+            <div class="intro-names-date">
+                ✦ २७ · १२ · २०२६ ✦
+            </div>
+        </div>
+    </div>
+
+    <div class="intro-temple-wrap">
+        <img
+            src="assets/templeimg.webp"
+            class="intro-temple"
+            id="introTemple"
+            alt=""
+            aria-hidden="true"
+        >
+    </div>
+
+    <div
+        class="intro-fade"
+        id="introFade"
+        aria-hidden="true"
+    ></div>
+
+    <div
+        class="intro-cue"
+        id="introCue"
+    >
+        <span class="intro-cue-label"><i class="intro-cue-spark" aria-hidden="true">✦</i><span class="intro-cue-text">आत येण्यासाठी टॅप करा</span><i class="intro-cue-spark" aria-hidden="true">✦</i></span>
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     HERO PAGE
+========================================================= -->
+
+<header class="hero" id="home">
+
+    <div class="hero-parallax">
+
+        <img
+            src="assets/bg1.webp"
+            class="hero-layer hero-bg"
+            alt=""
+            aria-hidden="true"
+        >
+
+        <img
+            src="assets/coupleimg.webp"
+            class="hero-layer hero-couple"
+            alt=""
+            aria-hidden="true"
+        >
+
+        <img
+            src="assets/foregroundflower.webp"
+            class="hero-layer hero-flowers"
+            alt=""
+            aria-hidden="true"
+        >
+
+    </div>
+
+
+    <div class="hero-content">
+
+        <div class="hero-content-inner">
+
+            <div class="hero-kicker">
+                दोन्ही कुटुंबांच्या साक्षीने
+            </div>
+
+            <h1>
+                सुशांत
+            </h1>
+
+            <div class="hero-and">
+                आणि
+            </div>
+
+            <h1>
+                अंकिता
+            </h1>
+
+            <div class="hero-date">
+                २७ · १२ · २०२६
+            </div>
+
+            <p class="hero-sub">
+                प्रेम, हसू आणि फुलांच्या सोबतीने आमच्या नव्या
+                आयुष्याची सुंदर सुरुवात साजरी करण्यासाठी आपण अवश्य यावे.
+            </p>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     PARENTS
+========================================================= -->
+
+<section class="section parents" id="parents">
+
+    <div class="container">
+
+        <div class="parents-heading reveal">
+
+            <span class="eyebrow">
+                कुटुंबीयांच्या आशीर्वादाने
+            </span>
+
+            <h2 class="section-title">
+                आमचे आई-वडील
+            </h2>
+
+            <p class="section-copy">
+                त्यांचे प्रेम, आशीर्वाद आणि खंबीर साथ घेऊन
+                आम्ही आयुष्याचा हा नवा सुंदर अध्याय सुरू करत आहोत.
+            </p>
+
+        </div>
+
+        <div class="parents-grid">
+
+            <article class="parent-card reveal">
+
+                <div class="parent-symbol" aria-hidden="true">
+                    ♡
+                </div>
+
+                <h3>
+                    वराचे आई-वडील
+                </h3>
+
+                <div class="parent-names">
+
+                    <div class="parent-name">
+                        <strong>वडील</strong>
+                        श्री. संतराम सोन्नर
+                    </div>
+
+                    <div class="parent-name">
+                        <strong>आई</strong>
+                        सौ. जोशना सोन्नर
+                    </div>
+
+                </div>
+
+                <div class="parent-divider"></div>
+
+            </article>
+
+
+            <article class="parent-card reveal">
+
+                <div class="parent-symbol" aria-hidden="true">
+                    ♡
+                </div>
+
+                <h3>
+                    वधूचे आई-वडील
+                </h3>
+
+                <div class="parent-names">
+
+                    <div class="parent-name">
+                        <strong>वडील</strong>
+                        श्री. देविदास देवकते
+                    </div>
+
+                    <div class="parent-name">
+                        <strong>आई</strong>
+                        सौ. निर्मला देवकते
+                    </div>
+
+                </div>
+
+                <div class="parent-divider"></div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     EVENTS
+========================================================= -->
+
+<section class="section events" id="events">
+
+    <div class="container">
+
+        <div
+            class="reveal"
+            style="text-align:center;"
+        >
+
+            <span class="eyebrow">
+                तारीख लक्षात ठेवा
+            </span>
+
+            <h2 class="section-title">
+                लग्नाचे कार्यक्रम
+            </h2>
+
+            <p class="section-copy">
+                तीन सुंदर क्षण, एक अविस्मरणीय सोहळा.
+                प्रत्येक क्षणाचा आनंद आमच्यासोबत साजरा करायला नक्की या.
+            </p>
+
+        </div>
+
+
+        <div class="events-grid">
+
+
+            <article class="event-card reveal tilt">
+
+                <div class="event-icon" aria-hidden="true">♢</div>
+
+                <div class="event-content">
+
+                    <h3>
+                        साखरपुडा
+                    </h3>
+
+                    <div class="event-date">
+                        <span class="event-day">२७ डिसेंबर</span>
+                        <span class="event-time">सकाळी ११:०० वाजता</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="event-card reveal tilt">
+
+                <div class="event-icon" aria-hidden="true">✿</div>
+
+                <div class="event-content">
+
+                    <h3>
+                        हळद
+                    </h3>
+
+                    <div class="event-date">
+                        <span class="event-day">२७ डिसेंबर</span>
+                        <span class="event-time">दुपारी २:३२ वाजता</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="event-card reveal tilt">
+
+                <div class="event-icon" aria-hidden="true">♡</div>
+
+                <div class="event-content">
+
+                    <h3>
+                        लग्नसोहळा
+                    </h3>
+
+                    <div class="event-date">
+                        <span class="event-day">२७ डिसेंबर</span>
+                        <span class="event-time">सायंकाळी ५:२२ वाजता</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+        <div class="calendar-cta reveal">
+            <button class="calendar-btn" id="addCalendarBtn" type="button">
+                <span aria-hidden="true">📅</span>
+                सर्व कार्यक्रम कॅलेंडरमध्ये जोडा
+            </button>
+            <p class="calendar-note" id="calendarNote">
+                साखरपुडा · हळद · लग्नसोहळा — प्रत्येक कार्यक्रमाआधी आठवण मिळेल
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     VENUE
+========================================================= -->
+
+<section class="section venue" id="venue">
+
+    <div class="container">
+
+        <div class="venue-content">
+
+            <span class="eyebrow">
+                आम्ही आपली वाट पाहत आहोत
+            </span>
+
+            <h2>
+                लग्नाचे ठिकाण
+            </h2>
+
+            <div class="details">
+
+                <div class="detail">
+
+                    <strong>
+                        ठिकाण
+                    </strong>
+
+                    आहेर गार्डन
+
+                </div>
+
+
+                <div class="detail">
+
+                    <strong>
+                        पत्ता
+                    </strong>
+
+                    आहेर बुटीक हॉल, वाल्हेकरवाडी, चिंचवड, पुणे ४११०३३
+
+                </div>
+
+            </div>
+
+
+            <a
+                href="https://maps.app.goo.gl/ZywfxQpe42gLpZCR8"
+                target="_blank"
+                rel="noopener"
+                class="map-btn"
+            >
+                गूगल मॅप्सवर पाहा
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     RSVP
+========================================================= -->
+
+<section class="section rsvp" id="rsvp">
+
+    <div class="container">
+
+        <div class="rsvp-box reveal">
+
+            <span class="eyebrow">
+                आपली उपस्थिती आमच्यासाठी मोलाची आहे
+            </span>
+
+            <h2>
+                आपण येणार ना?
+            </h2>
+
+            <p>
+                आमच्या या खास दिवशी आपण येऊ शकाल का,
+                ते आम्हाला नक्की कळवा.
+            </p>
+
+
+            <form
+                class="rsvp-form"
+                id="rsvpForm"
+            >
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="आपले नाव"
+                    required
+                >
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="ईमेल (ऐच्छिक)"
+                >
+
+                <select
+                    name="attendance"
+                    required
+                >
+
+                    <option value="">
+                        आपण येणार का?
+                    </option>
+
+                    <option value="Joyfully attending">
+                        हो, नक्की येणार
+                    </option>
+
+                    <option value="Sorry, can't attend">
+                        माफ करा, येऊ शकणार नाही
+                    </option>
+
+                </select>
+
+
+                <input
+                    type="number"
+                    name="guests"
+                    min="1"
+                    max="10"
+                    placeholder="किती जण येणार?"
+                >
+
+
+                <textarea
+                    name="message"
+                    placeholder="वधू-वरांसाठी शुभेच्छा संदेश (ऐच्छिक)"
+                ></textarea>
+
+
+                <button type="submit">
+                    उत्तर पाठवा
+                </button>
+
+            </form>
+
+
+            <div id="rsvpMsg">
+                धन्यवाद!
+                आपले उत्तर आम्हाला मिळाले. ♡
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     GALLERY
+========================================================= -->
+
+<section class="section gallery" id="gallery">
+
+    <div class="container">
+
+        <div class="gallery-heading reveal">
+
+            <span class="eyebrow">
+                काही सुंदर क्षण
+            </span>
+
+            <h2 class="section-title">
+                आमचे फोटो
+            </h2>
+
+            <p class="section-copy">
+                ज्या प्रेमाने, हसण्याने आणि आठवणींनी आम्हाला
+                इथपर्यंत आणले, त्यांची ही छोटीशी झलक.
+            </p>
+
+        </div>
+
+
+        <div
+            class="gallery-carousel reveal"
+            id="galleryCarousel"
+            aria-label="लग्नाचे फोटो"
+        >
+
+            <div class="gallery-track" id="galleryTrack">
+
+                <div class="gallery-slide active" style="--photo:url('assets/gallery1.webp'); --focus:70% 50%;">
+                    <img
+                        src="assets/gallery1.webp"
+                        loading="lazy"
+                        decoding="async"
+                        alt="तलावाकाठी सुशांत आणि अंकिता"
+                    >
+                </div>
+
+                <div class="gallery-slide" style="--photo:url('assets/gallery2.webp'); --focus:50% 22%;">
+                    <img
+                        src="assets/gallery2.webp"
+                        loading="lazy"
+                        decoding="async"
+                        alt="सुशांत आणि अंकिता — एक हळवा क्षण"
+                    >
+                </div>
+
+                <div class="gallery-slide" style="--photo:url('assets/gallery3.webp'); --focus:50% 22%;">
+                    <img
+                        src="assets/gallery3.webp"
+                        loading="lazy"
+                        decoding="async"
+                        alt="सूर्यफुलांसोबत सुशांत आणि अंकिता"
+                    >
+                </div>
+
+                <div class="gallery-slide" style="--photo:url('assets/gallery4.webp'); --focus:50% 55%;">
+                    <img
+                        src="assets/gallery4.webp"
+                        loading="lazy"
+                        decoding="async"
+                        alt="तलावाच्या किनारी सुशांत आणि अंकिता"
+                    >
+                </div>
+
+            </div>
+
+
+            <button
+                class="gallery-arrow gallery-prev"
+                id="galleryPrev"
+                type="button"
+                aria-label="मागील फोटो"
+            >
+                ‹
+            </button>
+
+            <button
+                class="gallery-arrow gallery-next"
+                id="galleryNext"
+                type="button"
+                aria-label="पुढील फोटो"
+            >
+                ›
+            </button>
+
+        </div>
+
+
+        <div
+            class="gallery-dots"
+            id="galleryDots"
+            aria-label="फोटो निवडा"
+        >
+
+            <button
+                class="gallery-dot active"
+                type="button"
+                aria-label="फोटो १ पाहा"
+            ></button>
+
+            <button
+                class="gallery-dot"
+                type="button"
+                aria-label="फोटो २ पाहा"
+            ></button>
+
+            <button
+                class="gallery-dot"
+                type="button"
+                aria-label="फोटो ३ पाहा"
+            ></button>
+
+            <button
+                class="gallery-dot"
+                type="button"
+                aria-label="फोटो ४ पाहा"
+            ></button>
+
+        </div>
+
+        <div class="gallery-hint">
+            बोटाने बाजूला सरकवा किंवा बाणांवर टॅप करा
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     COUNTDOWN
+========================================================= -->
+
+<section class="section countdown" id="countdown">
+
+    <div class="countdown-wrap reveal">
+
+        <span class="eyebrow">
+            उत्सुकता शिगेला पोहोचली
+        </span>
+
+        <h2 class="countdown-title">
+            शुभ दिवस जवळ आला
+        </h2>
+
+        <p class="countdown-copy">
+            आमच्या सुंदर दिवसासाठी उरलेला वेळ.
+        </p>
+
+        <div class="countdown-grid">
+
+            <div class="countdown-item">
+                <span class="countdown-number" id="countDays">००</span>
+                <span class="countdown-label">दिवस</span>
+            </div>
+
+            <div class="countdown-item">
+                <span class="countdown-number" id="countHours">००</span>
+                <span class="countdown-label">तास</span>
+            </div>
+
+            <div class="countdown-item">
+                <span class="countdown-number" id="countMinutes">००</span>
+                <span class="countdown-label">मिनिटे</span>
+            </div>
+
+            <div class="countdown-item">
+                <span class="countdown-number" id="countSeconds">००</span>
+                <span class="countdown-label">सेकंद</span>
+            </div>
+
+        </div>
+
+        <div class="countdown-heart">
+            प्रत्येक क्षण आम्हाला आयुष्यभराच्या साथीच्या जवळ नेतोय ♡
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <div class="footer-ornament" aria-hidden="true">
+        <span></span>✿<span></span>
+    </div>
+
+    <div class="footer-crest" aria-label="सुशांत आणि अंकिता">
+        <span>सु</span><em>&amp;</em><span>अं</span>
+    </div>
+
+    <div class="footer-blessing" lang="mr">
+        शुभ विवाह
+    </div>
+
+    <p class="footer-thanks">
+        दोन मने, एक प्रवास — आणि आमच्या या कथेत आपणही आहात.
+        आपल्या प्रेमासाठी आणि आशीर्वादासाठी मनापासून धन्यवाद.
+    </p>
+
+    <div class="footer-tag">
+        #SushantWedsAnkita
+    </div>
+
+</footer>
+
+
+<script>
+
+/* =========================================================
+   INTRO — TAP TO ENTER  +  SCROLL-DRIVEN 3D PARALLAX
+   ========================================================= */
+
+(function(){
+
+    const intro = document.getElementById("intro");
+    if(!intro){ return; }
+
+    const sky    = intro.querySelector(".intro-sky");
+    const temple = document.getElementById("introTemple");
+    const names  = document.getElementById("introNames");
+    const fade   = document.getElementById("introFade");
+    const cue    = document.getElementById("introCue");
+
+    if(!temple){ return; }
+
+
+    /* =====================================================
+       TUNING
+       ===================================================== */
+
+    const DOOR_Y       = 0.915;
+    const REVEAL_END   = 0.60;
+    const ZOOM_SCALE   = 4.6;
+    const START_CROP   = 0.012;
+    const INTRO_LENGTH = 900;
+
+    /* ---- TAP-TO-ENTER ---------------------------------- */
+    const TAP_DURATION = 2800;
+    const TAP_TOLERANCE = 12;
+
+    /* ---- 3D DEPTH PLANES -------------------------------
+         sky    →  -420px  (far background, tiny motion)
+         temple →     0px  (subject, middle plane)
+         names  →   +70px  (slightly in front)
+         cue    →   +45px  (closest)
+    ----------------------------------------------------*/
+
+    const PERSPECTIVE = 1200;
+
+    const SKY_Z   = -420;
+    const NAMES_Z =   70;
+    const CUE_Z   =   45;
+
+    const SKY_COMP   = (PERSPECTIVE + Math.abs(SKY_Z)) / PERSPECTIVE;
+    const NAMES_COMP = (PERSPECTIVE - NAMES_Z) / PERSPECTIVE;
+    const CUE_COMP   = (PERSPECTIVE - CUE_Z) / PERSPECTIVE;
+
+    const SKY_BASE_SCALE = 1.1;
+
+    const TEMPLE_TILT = -3.5;
+
+
+    const reduceMotion =
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+
+    let metrics = {};
+    let targetProgress  = 0;
+    let currentProgress = 0;
+    let done = false;
+
+    /* ---- auto-entrance state ---- */
+    let autoPlaying   = false;
+    let autoStartTime = 0;
+    let autoFrom      = 0;
+
+    /* ---- tap detection state ---- */
+    let tapStartX = 0;
+    let tapStartY = 0;
+    let tapMoved  = false;
+
+
+    function clamp(v,min,max){
+        return Math.min(Math.max(v,min),max);
+    }
+
+    function easeInOut(t){
+        return t < .5
+            ? 4 * t * t * t
+            : 1 - Math.pow(-2 * t + 2,3) / 2;
+    }
+
+
+    /* =====================================================
+       MEASURE
+       ===================================================== */
+
+    function measure(){
+        const vh = window.innerHeight;
+        const vw = window.innerWidth;
+        const h  = temple.offsetHeight;
+
+        metrics.vh = vh;
+        metrics.vw = vw;
+        metrics.h  = h;
+
+        metrics.startY  = -h * START_CROP;
+        metrics.revealY = vh - h;
+        metrics.zoomY   = (vh * 0.5) - (DOOR_Y * h);
+    }
+
+
+    /* =====================================================
+       FINISH / SKIP
+       ===================================================== */
+
+    function finishIntro(){
+
+        if(done){ return; }
+        done = true;
+
+        intro.classList.add("is-done");
+
+        document.documentElement.classList.remove("intro-active");
+        document.body.classList.remove("intro-active");
+        document.body.classList.add("intro-done");
+
+        window.scrollTo(0, 0);
+
+        window.dispatchEvent(new CustomEvent("intro:done"));
+    }
+
+
+    function skipIntroImmediately(){
+
+        done = true;
+        intro.classList.add("is-done");
+
+        document.documentElement.classList.remove("intro-active");
+        document.body.classList.remove("intro-active");
+        document.body.classList.add("intro-done");
+
+        currentProgress = 1;
+        targetProgress  = 1;
+
+        window.dispatchEvent(new CustomEvent("intro:done"));
+    }
+
+
+    /* =====================================================
+       MANUAL SCROLL ADVANCE
+       ===================================================== */
+
+    function advance(delta){
+
+        if(done || autoPlaying){ return; }
+
+        targetProgress =
+            clamp(
+                targetProgress + delta / INTRO_LENGTH,
+                0,
+                1
+            );
+
+        if(targetProgress >= 1){
+            finishIntro();
+        }
+    }
+
+
+    /* =====================================================
+       TAP TO ENTER — automatic cinematic entrance
+       ===================================================== */
+
+    function startAutoEnter(){
+
+        if(done || autoPlaying){ return; }
+
+        if(currentProgress >= 0.999){
+            finishIntro();
+            return;
+        }
+
+        autoPlaying   = true;
+        autoFrom      = currentProgress;
+        autoStartTime = performance.now();
+    }
+
+
+    function beginTap(x, y){
+        tapStartX = x;
+        tapStartY = y;
+        tapMoved  = false;
+    }
+
+
+    function moveTap(x, y){
+
+        if(tapMoved){ return; }
+
+        if(
+            Math.abs(x - tapStartX) > TAP_TOLERANCE ||
+            Math.abs(y - tapStartY) > TAP_TOLERANCE
+        ){
+            tapMoved = true;
+        }
+    }
+
+
+    function endTap(){
+
+        if(done || autoPlaying || tapMoved){ return; }
+
+        startAutoEnter();
+    }
+
+
+    /* =====================================================
+       RENDER LOOP
+       ===================================================== */
+
+    function render(){
+
+        if(autoPlaying){
+
+            const t = clamp(
+                (performance.now() - autoStartTime) / TAP_DURATION,
+                0,
+                1
+            );
+
+            const e = easeInOut(t);
+
+            currentProgress = autoFrom + (1 - autoFrom) * e;
+            targetProgress  = currentProgress;
+
+            if(t >= 1){
+                autoPlaying = false;
+                finishIntro();
+            }
+
+        } else {
+
+            currentProgress +=
+                (targetProgress - currentProgress) * 0.16;
+
+            if(Math.abs(targetProgress - currentProgress) < 0.0004){
+                currentProgress = targetProgress;
+            }
+        }
+
+        const p = currentProgress;
+
+
+        /* =============================================
+           TEMPLE — subject, middle plane (z = 0)
+           ============================================= */
+
+        let ty, scale;
+
+        if(p <= REVEAL_END){
+
+            const t = easeInOut(p / REVEAL_END);
+
+            ty    = metrics.startY +
+                    (metrics.revealY - metrics.startY) * t;
+            scale = 1;
+
+        } else {
+
+            const t =
+                clamp(
+                    (p - REVEAL_END) / (1 - REVEAL_END),
+                    0,
+                    1
+                );
+
+            const e = easeInOut(t);
+
+            ty    = metrics.revealY +
+                    (metrics.zoomY - metrics.revealY) * e;
+            scale = 1 + (ZOOM_SCALE - 1) * e;
+        }
+
+        const tilt =
+            TEMPLE_TILT *
+            (1 - easeInOut(clamp(p / 0.55, 0, 1)));
+
+        temple.style.transform =
+            "translate3d(-50%," + ty.toFixed(2) + "px,0) " +
+            "rotateX(" + tilt.toFixed(3) + "deg) " +
+            "scale(" + scale.toFixed(4) + ")";
+
+
+        /* =============================================
+           SKY — far plane (z = -420)
+           ============================================= */
+
+        if(sky){
+
+            const sp = easeInOut(clamp(p, 0, 1));
+
+            const skyY =  metrics.vh * 0.075 * sp;
+            const skyX = -metrics.vw * 0.014 * sp;
+
+            const skyScale =
+                SKY_BASE_SCALE * SKY_COMP * (1 + 0.06 * sp);
+
+            sky.style.transform =
+                "translate3d(" + skyX.toFixed(2) + "px," +
+                                 skyY.toFixed(2) + "px," +
+                                 SKY_Z + "px) " +
+                "rotateX(" + (1.6 * (1 - sp)).toFixed(3) + "deg) " +
+                "scale(" + skyScale.toFixed(4) + ")";
+        }
+
+
+        /* =============================================
+           NAMES — near plane (z = +70)
+           ============================================= */
+
+        if(names){
+
+            const np = clamp(p / REVEAL_END, 0, 1);
+            const nE = easeInOut(np);
+
+            const nY = nE * metrics.vh * 0.34;
+
+            const nOpacity =
+                1 - clamp((p - 0.04) / 0.42, 0, 1);
+
+            const nZ    = NAMES_Z * (1 - 0.55 * nE);
+            const nComp = (PERSPECTIVE - nZ) / PERSPECTIVE;
+
+            names.style.transform =
+                "translate3d(0," + nY.toFixed(2) + "px," +
+                                 nZ.toFixed(1) + "px) " +
+                "scale(" + nComp.toFixed(4) + ")";
+
+            names.style.opacity = nOpacity.toFixed(3);
+        }
+
+
+        /* =============================================
+           FADE — pushes the camera into white
+           ============================================= */
+
+        if(fade){
+            const f  = clamp((p - 0.86) / 0.14, 0, 1);
+            const fe = f * f;
+
+            fade.style.opacity = fe.toFixed(3);
+            fade.style.transform =
+                "scale(" + (1 + 0.14 * fe).toFixed(4) + ")";
+        }
+
+
+        /* =============================================
+           CUE — closest plane (z = +45)
+           ============================================= */
+
+        if(cue){
+
+            const cp = autoPlaying
+                ? 1
+                : clamp((p - 0.10) / 0.30, 0, 1);
+
+            cue.style.opacity = (1 - cp).toFixed(3);
+
+            cue.style.transform =
+                "translate3d(-50%," + (cp * 26).toFixed(2) + "px," +
+                                 CUE_Z + "px) " +
+                "scale(" + CUE_COMP.toFixed(4) + ")";
+        }
+
+
+        window.requestAnimationFrame(render);
+    }
+
+
+    /* =====================================================
+       INIT
+       ===================================================== */
+
+    if(reduceMotion){
+        skipIntroImmediately();
+        return;
+    }
+
+    measure();
+    render();
+
+
+    /* ---------- TAP / CLICK TO ENTER ---------- */
+
+    intro.addEventListener(
+        "touchstart",
+        function(e){
+            if(done || autoPlaying){ return; }
+            const t = e.touches[0];
+            beginTap(t.clientX, t.clientY);
+        },
+        { passive: true }
+    );
+
+    intro.addEventListener(
+        "touchmove",
+        function(e){
+            if(done || autoPlaying){ return; }
+            const t = e.touches[0];
+            moveTap(t.clientX, t.clientY);
+        },
+        { passive: true }
+    );
+
+    intro.addEventListener(
+        "touchend",
+        function(e){
+            if(done || autoPlaying){ return; }
+
+            if(e.changedTouches && e.changedTouches.length){
+                const t = e.changedTouches[0];
+                moveTap(t.clientX, t.clientY);
+            }
+
+            endTap();
+        },
+        { passive: true }
+    );
+
+    intro.addEventListener(
+        "touchcancel",
+        function(){
+            tapMoved = true;
+        },
+        { passive: true }
+    );
+
+    /* mouse / trackpad / pen */
+    intro.addEventListener("mousedown", function(e){
+        if(done || autoPlaying){ return; }
+        beginTap(e.clientX, e.clientY);
+    });
+
+    intro.addEventListener("mousemove", function(e){
+        if(done || autoPlaying || !e.buttons){ return; }
+        moveTap(e.clientX, e.clientY);
+    });
+
+    intro.addEventListener("click", function(){
+        endTap();
+    });
+
+
+    /* ---------- WHEEL (optional manual entrance) ---------- */
+
+    window.addEventListener(
+        "wheel",
+        function(e){
+            if(done){ return; }
+            e.preventDefault();
+            advance(e.deltaY);
+        },
+        { passive: false }
+    );
+
+
+    /* ---------- TOUCH DRAG (optional manual entrance) ---------- */
+
+    let lastTouchY = 0;
+
+    window.addEventListener(
+        "touchstart",
+        function(e){
+            if(done){ return; }
+            lastTouchY = e.touches[0].clientY;
+        },
+        { passive: true }
+    );
+
+    window.addEventListener(
+        "touchmove",
+        function(e){
+            if(done){ return; }
+            e.preventDefault();
+
+            if(autoPlaying){ return; }
+
+            const currentY = e.touches[0].clientY;
+            const delta    = lastTouchY - currentY;
+
+            advance(delta);
+
+            lastTouchY = currentY;
+        },
+        { passive: false }
+    );
+
+
+    /* ---------- KEYBOARD ---------- */
+
+    window.addEventListener(
+        "keydown",
+        function(e){
+            if(done || autoPlaying){ return; }
+
+            if(
+                e.key === "Enter" ||
+                e.key === " "     ||
+                e.key === "Spacebar"
+            ){
+                e.preventDefault();
+                startAutoEnter();
+
+            } else if(
+                e.key === "ArrowDown" ||
+                e.key === "PageDown"
+            ){
+                e.preventDefault();
+                advance(140);
+
+            } else if(
+                e.key === "ArrowUp" ||
+                e.key === "PageUp"
+            ){
+                e.preventDefault();
+                advance(-140);
+            }
+        }
+    );
+
+
+    /* ---------- RESIZE ---------- */
+
+    window.addEventListener(
+        "resize",
+        function(){
+            measure();
+        },
+        { passive: true }
+    );
+
+
+    window.addEventListener(
+        "orientationchange",
+        function(){
+            window.setTimeout(measure, 220);
+        }
+    );
+
+})();
+
+
+/* =========================================================
+   HERO PARALLAX + OPENING RISE
+========================================================= */
+
+(function(){
+
+    const hero    = document.querySelector(".hero");
+    const bg      = document.querySelector(".hero-bg");
+    const couple  = document.querySelector(".hero-couple");
+    const flowers = document.querySelector(".hero-flowers");
+    const text    = document.querySelector(".hero-content");
+
+    if(!hero || !bg || !couple || !flowers || !text){
+        return;
+    }
+
+
+    const COUPLE_SPEED  = 0.22;
+    const FLOWERS_SPEED = 0.36;
+    const TEXT_SPEED    = 0.18;
+
+    const INTRO_DURATION = 1400;
+
+    const COUPLE_RISE  = 120;
+    const FLOWERS_RISE = 180;
+    const TEXT_RISE    = 80;
+
+
+    let currentProgress = 0;
+    let targetProgress  = 0;
+    let ticking         = false;
+    let introStartTime  = null;
+
+
+    if(document.body.classList.contains("intro-done")){
+        /* intro was skipped (e.g. reduced motion) — no rise animation */
+        introStartTime = performance.now() - INTRO_DURATION;
+    } else {
+        window.addEventListener("intro:done", function(){
+            introStartTime = performance.now();
+        });
+    }
+
+
+    function updateTarget(){
+        const rect = hero.getBoundingClientRect();
+        const scrolled = Math.max(0, -rect.top);
+        targetProgress = Math.min(scrolled, hero.offsetHeight);
+        ticking = false;
+    }
+
+
+    window.addEventListener(
+        "scroll",
+        function(){
+            if(!ticking){
+                ticking = true;
+                window.requestAnimationFrame(updateTarget);
+            }
+        },
+        { passive: true }
+    );
+
+    window.addEventListener(
+        "resize",
+        updateTarget,
+        { passive: true }
+    );
+
+    updateTarget();
+
+
+    /* ---------------------------------------------------------
+       KEEP THE COUPLE BELOW THE TEXT (phones / small tablets)
+       The couple is centred at a % of the hero while the text
+       block grows with the screen width, so on some phones the
+       sub-copy landed on their faces. Measure both and move the
+       couple down — or shrink it if moving would crop too much —
+       so the heads always start below the text.
+    --------------------------------------------------------- */
+
+    const textInner   = text.querySelector(".hero-content-inner") || text;
+    const HEAD_TOP    = 0.326;  /* first opaque row of coupleimg.webp (626 / 1920) */
+    const TEXT_GAP    = 14;     /* px between the text and the heads */
+    const MAX_BOTTOM  = 1.04;   /* feet may run at most 4% below the hero */
+    const fitQuery    = window.matchMedia("all");
+
+    function fitCouple(){
+
+        couple.style.top    = "";
+        couple.style.height = "";
+
+        if(!fitQuery.matches){ return; }
+
+        const heroH = hero.clientHeight;
+        if(!heroH){ return; }
+
+        /* layout positions — CSS transforms are ignored by offset* */
+        const textBottom =
+            text.offsetTop + textInner.offsetTop + textInner.offsetHeight + TEXT_GAP;
+
+        let h       = couple.offsetHeight;
+        let centerY = parseFloat(getComputedStyle(couple).top);
+        const headY = centerY - h / 2 + HEAD_TOP * h;
+
+        if(headY >= textBottom){ return; }
+
+        centerY += textBottom - headY;
+
+        /* pushing down would crop too much of the couple: shrink instead */
+        const maxBottom = heroH * MAX_BOTTOM;
+        if(centerY + h / 2 > maxBottom){
+            /* never shrink below 60% of the hero (landscape phones, where
+               the text alone fills the screen) — scrolling reveals them */
+            h       = Math.max(heroH * 0.6, (maxBottom - textBottom) / (1 - HEAD_TOP));
+            centerY = textBottom - HEAD_TOP * h + h / 2;
+            couple.style.height = h.toFixed(1) + "px";
+        }
+
+        couple.style.top = centerY.toFixed(1) + "px";
+    }
+
+    fitCouple();
+    window.addEventListener("resize", fitCouple, { passive: true });
+    window.addEventListener("orientationchange", fitCouple);
+    window.addEventListener("load", fitCouple);
+    if(document.fonts && document.fonts.ready){
+        document.fonts.ready.then(fitCouple);
+    }
+
+
+    function easeOutCubic(t){
+        return 1 - Math.pow(1 - t, 3);
+    }
+
+
+    function animate(){
+
+        currentProgress +=
+            (targetProgress - currentProgress) * 0.085;
+
+        if(Math.abs(targetProgress - currentProgress) < 0.01){
+            currentProgress = targetProgress;
+        }
+
+
+        const elapsed =
+            introStartTime === null
+                ? 0
+                : performance.now() - introStartTime;
+
+        const introRaw =
+            Math.min(elapsed / INTRO_DURATION, 1);
+
+        const introProgress  = easeOutCubic(introRaw);
+        const introRemaining = 1 - introProgress;
+
+
+        bg.style.transform = `
+            translate3d(0,0,0)
+            scale(1.015)
+        `;
+
+
+        const coupleY      = currentProgress * COUPLE_SPEED;
+        const coupleIntroY = COUPLE_RISE * introRemaining;
+
+        couple.style.transform = `
+            translate3d(
+                -50%,
+                calc(
+                    -50% +
+                    ${(coupleY + coupleIntroY).toFixed(2)}px
+                ),
+                0
+            )
+            scale(1)
+        `;
+
+
+        const flowersY      = currentProgress * FLOWERS_SPEED;
+        const flowersIntroY = FLOWERS_RISE * introRemaining;
+
+        flowers.style.transform = `
+            translate3d(
+                -50%,
+                calc(
+                    -50% +
+                    ${(flowersY + flowersIntroY).toFixed(2)}px
+                ),
+                0
+            )
+            scale(1)
+        `;
+
+
+        const textY      = currentProgress * TEXT_SPEED;
+        const textIntroY = TEXT_RISE * introRemaining;
+
+        text.style.transform = `
+            translate3d(
+                0,
+                ${(textY + textIntroY).toFixed(2)}px,
+                0
+            )
+        `;
+
+
+        window.requestAnimationFrame(animate);
+    }
+
+
+    animate();
+
+})();
+
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+const revealObserver =
+    new IntersectionObserver(
+        function(entries){
+            entries.forEach(function(entry){
+                if(entry.isIntersecting){
+                    entry.target.classList.add("visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: .14 }
+    );
+
+document
+    .querySelectorAll(".reveal")
+    .forEach(function(el){
+        revealObserver.observe(el);
+    });
+
+
+/* =========================================================
+   3D EVENT CARD TILT
+========================================================= */
+
+document
+    .querySelectorAll(".tilt")
+    .forEach(function(card){
+
+        card.addEventListener("pointermove", function(event){
+
+            if(window.matchMedia("(hover: none)").matches){
+                return;
+            }
+
+            const rect = card.getBoundingClientRect();
+
+            const x = (event.clientX - rect.left) / rect.width  - .5;
+            const y = (event.clientY - rect.top ) / rect.height - .5;
+
+            const rotateX = -y * 8;
+            const rotateY =  x * 10;
+
+            card.style.transform = `
+                rotateX(${rotateX.toFixed(2)}deg)
+                rotateY(${rotateY.toFixed(2)}deg)
+                translateY(-7px)
+            `;
+        });
+
+        card.addEventListener("pointerleave", function(){
+            card.style.transform = "";
+        });
+
+    });
+
+
+/* =========================================================
+   GALLERY CAROUSEL
+========================================================= */
+
+(function(){
+
+    const carousel = document.getElementById("galleryCarousel");
+    const track    = document.getElementById("galleryTrack");
+
+    const slides = carousel
+        ? carousel.querySelectorAll(".gallery-slide")
+        : [];
+
+    const dots = document.querySelectorAll(".gallery-dot");
+    const prev = document.getElementById("galleryPrev");
+    const next = document.getElementById("galleryNext");
+
+    if(!carousel || !track || !slides.length){
+        return;
+    }
+
+    let current       = 0;
+    let timer         = null;
+    let touchStartX   = 0;
+    let touchStartY   = 0;
+
+    function showSlide(index){
+
+        current = (index + slides.length) % slides.length;
+
+        track.style.transform =
+            "translateX(-" + (current * 25) + "%)";
+
+        slides.forEach(function(slide, i){
+            slide.classList.toggle("active", i === current);
+        });
+
+        dots.forEach(function(dot, i){
+            dot.classList.toggle("active", i === current);
+        });
+    }
+
+    function nextSlide(){ showSlide(current + 1); }
+    function prevSlide(){ showSlide(current - 1); }
+
+    function stopAutoPlay(){
+        if(timer){
+            clearInterval(timer);
+            timer = null;
+        }
+    }
+
+    function startAutoPlay(){
+
+        stopAutoPlay();
+
+        if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+            return;
+        }
+
+        timer = setInterval(nextSlide, 4500);
+    }
+
+    if(prev){
+        prev.addEventListener("click", function(){
+            prevSlide();
+            startAutoPlay();
+        });
+    }
+
+    if(next){
+        next.addEventListener("click", function(){
+            nextSlide();
+            startAutoPlay();
+        });
+    }
+
+    dots.forEach(function(dot, index){
+        dot.addEventListener("click", function(){
+            showSlide(index);
+            startAutoPlay();
+        });
+    });
+
+    carousel.addEventListener("mouseenter", stopAutoPlay);
+    carousel.addEventListener("mouseleave", startAutoPlay);
+
+    carousel.addEventListener("touchstart", function(event){
+
+        const touch = event.changedTouches[0];
+
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+
+        stopAutoPlay();
+
+    }, { passive: true });
+
+    carousel.addEventListener("touchend", function(event){
+
+        const touch = event.changedTouches[0];
+
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
+
+        if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)){
+            if(dx < 0){ nextSlide(); } else { prevSlide(); }
+        }
+
+        startAutoPlay();
+
+    }, { passive: true });
+
+    showSlide(0);
+    startAutoPlay();
+
+})();
+
+
+/* =========================================================
+   VENUE ENTRANCE ANIMATION
+========================================================= */
+
+(function(){
+
+    const venue = document.querySelector(".venue");
+    if(!venue){ return; }
+
+    const reducedMotion =
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if(reducedMotion){
+        venue.classList.add("venue-animated");
+        return;
+    }
+
+    const venueObserver =
+        new IntersectionObserver(
+            function(entries){
+                entries.forEach(function(entry){
+                    if(entry.isIntersecting){
+                        venue.classList.add("venue-animated");
+                        venueObserver.unobserve(venue);
+                    }
+                });
+            },
+            { threshold: .18 }
+        );
+
+    venueObserver.observe(venue);
+
+})();
+
+
+/* =========================================================
+   WEDDING COUNTDOWN
+========================================================= */
+
+(function(){
+
+    const daysEl    = document.getElementById("countDays");
+    const hoursEl   = document.getElementById("countHours");
+    const minutesEl = document.getElementById("countMinutes");
+    const secondsEl = document.getElementById("countSeconds");
+
+    if(!daysEl || !hoursEl || !minutesEl || !secondsEl){
+        return;
+    }
+
+    const weddingDate = new Date("2026-12-27T17:22:00");
+
+    function toMarathiDigits(value){
+        return String(value).replace(/[0-9]/g, function(d){ return "०१२३४५६७८९"[d]; });
+    }
+
+    function pad(value){
+        return toMarathiDigits(String(value).padStart(2, "0"));
+    }
+
+    function updateCountdown(){
+
+        const now = new Date();
+        const difference = weddingDate.getTime() - now.getTime();
+
+        if(difference <= 0){
+            daysEl.textContent    = "००";
+            hoursEl.textContent   = "००";
+            minutesEl.textContent = "००";
+            secondsEl.textContent = "००";
+            return;
+        }
+
+        const totalSeconds = Math.floor(difference / 1000);
+
+        const days    = Math.floor(totalSeconds / 86400);
+        const hours   = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        daysEl.textContent    = toMarathiDigits(days);
+        hoursEl.textContent   = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+})();
+
+
+/* =========================================================
+   RSVP
+========================================================= */
+
+/* =========================================================
+   ADD TO CALENDAR — one .ics file with every event,
+   each with a reminder 1 hour before. Times are IST (UTC+5:30)
+   written in UTC.
+========================================================= */
+function downloadWeddingCalendar(){
+    const LOCATION = "Aher Garden, Aher Boutique Hall, Walhekarwadi, Chinchwad, Pune 411033";
+    const MAPS     = "https://maps.app.goo.gl/ZywfxQpe42gLpZCR8";
+    const EVENTS = [
+        { id: "engagement", title: "साखरपुडा", start: "20261227T053000Z", end: "20261227T073000Z" },
+        { id: "haldi",      title: "हळद",      start: "20261227T090200Z", end: "20261227T110000Z" },
+        { id: "wedding",    title: "लग्नसोहळा (शुभमुहूर्त सायंकाळी ५:२२)", start: "20261227T115200Z", end: "20261227T140000Z" }
+    ];
+    const esc   = (t) => t.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+
+    const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Sushant & Ankita Wedding//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH"
+    ];
+    EVENTS.forEach((ev) => {
+        lines.push(
+            "BEGIN:VEVENT",
+            `UID:sushant-ankita-${ev.id}-20261227@sushantankita.vercel.app`,
+            `DTSTAMP:${stamp}`,
+            `DTSTART:${ev.start}`,
+            `DTEND:${ev.end}`,
+            `SUMMARY:${esc("सुशांत & अंकिता — " + ev.title)}`,
+            `LOCATION:${esc(LOCATION)}`,
+            `DESCRIPTION:${esc("नकाशा: " + MAPS)}`,
+            "BEGIN:VALARM",
+            "ACTION:DISPLAY",
+            `DESCRIPTION:${esc(ev.title + " — १ तासात सुरू होईल")}`,
+            "TRIGGER:-PT1H",
+            "END:VALARM",
+            "END:VEVENT"
+        );
+    });
+    lines.push("END:VCALENDAR");
+
+    /* Calendar lines may be at most 75 bytes; longer ones continue on the
+       next line after a space. Never split a letter (Marathi letters are 3 bytes). */
+    const foldLine = (line) => {
+        const enc = new TextEncoder();
+        let out = "", cur = "", size = 0, limit = 75;
+        for (const ch of line) {
+            const n = enc.encode(ch).length;
+            if (size + n > limit) { out += cur + "\r\n "; cur = ""; size = 0; limit = 74; }
+            cur += ch; size += n;
+        }
+        return out + cur;
+    };
+
+    const blob = new Blob([lines.map(foldLine).join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement("a");
+    a.href     = url;
+    a.download = "sushant-ankita-wedding.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+(function(){
+    const btn  = document.getElementById("addCalendarBtn");
+    const note = document.getElementById("calendarNote");
+    if(!btn){ return; }
+    btn.addEventListener("click", function(){
+        downloadWeddingCalendar();
+        if(note){ note.textContent = "फाइल डाउनलोड झाली ♡ तिन्ही कार्यक्रम सेव्ह करण्यासाठी ती उघडा."; }
+    });
+})();
+
+
+const rsvpForm    = document.getElementById("rsvpForm");
+const rsvpMessage = document.getElementById("rsvpMsg");
+
+/*
+   Where RSVPs are sent.
+   — RSVP_ENDPOINT: the Google Apps Script web-app URL (ends in /exec).
+     Guests just tap "Send RSVP" and their answer is added as a row in
+     the RSVP Google Sheet. Setup: google-apps-script/rsvp.gs
+   — RSVP_WHATSAPP: host's number (country code, digits only). Used only
+     as a backup when the sheet is not set up or cannot be reached, so a
+     guest's response is never silently lost.
+*/
+const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbz0CRkB5zqQ_jb0Sbt8W9VyAd36lbH6CKn2FEu0vtLv9AaO_hgItWH2PpTgWMBWcH0F/exec";
+const RSVP_WHATSAPP = "919272850850";
+
+if(rsvpForm && rsvpMessage){
+
+    const submitBtn   = rsvpForm.querySelector('button[type="submit"]');
+    const submitLabel = submitBtn ? submitBtn.innerHTML : "";
+
+    function openRsvpWhatsApp(data){
+        const ATTENDANCE_MR = {
+            "Joyfully attending": "हो, नक्की येणार",
+            "Sorry, can't attend": "माफ करा, येऊ शकणार नाही"
+        };
+        const attendance = data.get("attendance") || "";
+        const lines = [
+            "RSVP — सुशांत & अंकिता यांचे लग्न (२७ डिसेंबर २०२६)",
+            "नाव: " + (data.get("name") || ""),
+            "उपस्थिती: " + (ATTENDANCE_MR[attendance] || attendance)
+        ];
+        if(data.get("guests"))  { lines.push("पाहुणे: " + data.get("guests")); }
+        if(data.get("email"))   { lines.push("ईमेल: " + data.get("email")); }
+        if(data.get("message")) { lines.push("संदेश: " + data.get("message")); }
+
+        /* same-tab navigation: popups opened after an await are blocked on phones */
+        window.location.href =
+            "https://wa.me/" + RSVP_WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
+    }
+
+    rsvpForm.addEventListener("submit", async function(event){
+
+        event.preventDefault();
+
+        const data = new FormData(rsvpForm);
+        rsvpMessage.style.display = "none";
+        if(submitBtn){
+            submitBtn.disabled = true;
+            submitBtn.textContent = "पाठवत आहोत…";
+        }
+
+        let sent = false;
+
+        if(RSVP_ENDPOINT){
+            const body = new URLSearchParams();
+            data.forEach(function(value, key){ body.append(key, value); });
+            body.append("page", location.pathname || "/");
+
+            try{
+                /* Apps Script does not send CORS headers, so the reply is
+                   opaque; reaching it without a network error means the
+                   row was written. */
+                await fetch(RSVP_ENDPOINT, { method: "POST", mode: "no-cors", body: body });
+                sent = true;
+            }catch(err){
+                sent = false;
+            }
+        }
+
+        if(submitBtn){
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = submitLabel;
+        }
+
+        if(!sent){
+            openRsvpWhatsApp(data);
+        }
+
+        rsvpForm.reset();
+
+        rsvpMessage.textContent = sent
+            ? "धन्यवाद! आपले उत्तर आम्हाला मिळाले. ♡"
+            : "धन्यवाद! उत्तर पक्के करण्यासाठी WhatsApp मध्ये 'Send' दाबा. ♡";
+        rsvpMessage.style.display = "block";
+    });
+}
+
+
+/* =========================================================
+   BACKGROUND MUSIC
+   — starts when the intro ends and the hero appears
+   — floating ON / OFF toggle button
+========================================================= */
+
+(function(){
+
+    const audio  = document.getElementById("bgMusic");
+    const toggle = document.getElementById("musicToggle");
+
+    if(!audio || !toggle){ return; }
+
+
+    const TARGET_VOLUME = 0.55;
+    const FADE_IN_MS    = 2200;
+    const FADE_OUT_MS   = 700;
+
+
+    let isOn         = false;   // music is meant to be playing
+    let userPaused   = false;   // the guest switched it off
+    let fadeRaf      = null;
+    let primeTried   = false;
+    let gestureBound = false;
+
+
+    audio.loop   = true;
+    audio.volume = 0;
+
+
+    /* -----------------------------------------------------
+       UI
+    ----------------------------------------------------- */
+
+    function updateUI(on){
+        toggle.classList.toggle("is-muted", !on);
+        toggle.setAttribute("aria-pressed", on ? "true" : "false");
+        toggle.setAttribute(
+            "aria-label",
+            on ? "संगीत बंद करा" : "संगीत सुरू करा"
+        );
+    }
+
+
+    /* -----------------------------------------------------
+       VOLUME FADE
+    ----------------------------------------------------- */
+
+    function cancelFade(){
+        if(fadeRaf){
+            cancelAnimationFrame(fadeRaf);
+            fadeRaf = null;
+        }
+    }
+
+    function fadeTo(target, duration, done){
+
+        cancelFade();
+
+        const from  = audio.volume;
+        const delta = target - from;
+
+        if(duration <= 0 || Math.abs(delta) < 0.002){
+            audio.volume = target;
+            if(typeof done === "function"){ done(); }
+            return;
+        }
+
+        const started = performance.now();
+
+        function step(now){
+
+            const t = Math.min(1, (now - started) / duration);
+
+            audio.volume =
+                Math.max(0, Math.min(1, from + delta * t));
+
+            if(t < 1){
+                fadeRaf = requestAnimationFrame(step);
+            } else {
+                fadeRaf = null;
+                if(typeof done === "function"){ done(); }
+            }
+        }
+
+        fadeRaf = requestAnimationFrame(step);
+    }
+
+
+    /* -----------------------------------------------------
+       PLAY / PAUSE
+    ----------------------------------------------------- */
+
+    function playMusic(){
+
+        if(isOn){ return; }
+
+        isOn = true;
+        cancelFade();
+        audio.volume = 0;
+        updateUI(true);
+
+        const promise = audio.play();
+
+        if(promise && typeof promise.then === "function"){
+
+            promise.then(function(){
+                if(!isOn){ return; }
+                fadeTo(TARGET_VOLUME, FADE_IN_MS);
+            }).catch(function(){
+                if(!isOn){ return; }
+                /* browser blocked autoplay — wait for a gesture */
+                isOn = false;
+                updateUI(false);
+                bindFirstGesture();
+            });
+
+        } else {
+            fadeTo(TARGET_VOLUME, FADE_IN_MS);
+        }
+    }
+
+    function pauseMusic(){
+
+        isOn = false;
+        updateUI(false);
+
+        fadeTo(0, FADE_OUT_MS, function(){
+            audio.pause();
+        });
+    }
+
+
+    /* -----------------------------------------------------
+       AUTOPLAY FALLBACK
+    ----------------------------------------------------- */
+
+    function bindFirstGesture(){
+
+        if(gestureBound){ return; }
+        gestureBound = true;
+
+        function retry(event){
+
+            if(event && toggle.contains(event.target)){ return; }
+
+            unbind();
+
+            if(!userPaused && !isOn){
+                playMusic();
+            }
+        }
+
+        function unbind(){
+            gestureBound = false;
+            window.removeEventListener("pointerdown", retry);
+            window.removeEventListener("touchend", retry);
+            window.removeEventListener("keydown", retry);
+        }
+
+        window.addEventListener("pointerdown", retry, { passive: true });
+        window.addEventListener("touchend", retry, { passive: true });
+        window.addEventListener("keydown", retry);
+    }
+
+
+    /* -----------------------------------------------------
+       UNLOCK AUDIO DURING THE INTRO
+    ----------------------------------------------------- */
+
+    function primeAudio(){
+
+        if(primeTried){ return; }
+        primeTried = true;
+
+        unbindPrime();
+
+        audio.volume = 0;
+
+        const promise = audio.play();
+
+        if(promise && typeof promise.then === "function"){
+            promise.then(function(){
+                if(isOn){ return; }
+                audio.pause();
+                audio.currentTime = 0;
+            }).catch(function(){
+                /* blocked — no problem, the fallback handles it */
+            });
+        }
+    }
+
+    function bindPrime(){
+        window.addEventListener("pointerdown", primeAudio, { passive: true });
+        window.addEventListener("touchend", primeAudio, { passive: true });
+        window.addEventListener("keydown", primeAudio);
+    }
+
+    function unbindPrime(){
+        window.removeEventListener("pointerdown", primeAudio);
+        window.removeEventListener("touchend", primeAudio);
+        window.removeEventListener("keydown", primeAudio);
+    }
+
+
+    /* -----------------------------------------------------
+       ENTRY POINT — the moment the intro ends
+    ----------------------------------------------------- */
+
+    function enterSite(){
+
+        unbindPrime();
+
+        toggle.classList.add("is-visible");
+
+        if(userPaused){ return; }
+
+        playMusic();
+    }
+
+
+    if(document.body.classList.contains("intro-done")){
+        enterSite();
+    } else {
+        bindPrime();
+        window.addEventListener("intro:done", enterSite, { once: true });
+    }
+
+
+    /* -----------------------------------------------------
+       TOGGLE BUTTON
+    ----------------------------------------------------- */
+
+    toggle.addEventListener("click", function(){
+
+        if(isOn){
+            userPaused = true;
+            pauseMusic();
+        } else {
+            userPaused = false;
+            playMusic();
+        }
+    });
+
+})();
+
+/* Disable double-tap & pinch zoom on mobile */
+(function(){
+    let lastTouchEnd = 0;
+    document.addEventListener("touchend", function(e){
+        if(e.target.closest("button, a, input, select, textarea, [role='button']")){ return; }
+        const now = Date.now();
+        if(now - lastTouchEnd <= 300){ e.preventDefault(); }
+        lastTouchEnd = now;
+    }, { passive: false });
+    document.addEventListener("dblclick", function(e){ e.preventDefault(); }, { passive: false });
+    document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
+})();
+
+</script>
+
+</body>
+</html>

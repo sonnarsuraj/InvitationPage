@@ -2367,7 +2367,7 @@
 
     musicBtn.addEventListener("click", () => {
       if (!musicAvailable) {
-        showToast("Add song.mp3 next to index.html to play music");
+        showToast("Music is unavailable right now");
         return;
       }
       if (audioEl.paused) {
@@ -2375,7 +2375,7 @@
           audioEl.volume = 0.45;
           musicBtn.classList.add("playing");
           musicLabel.textContent = "Pause";
-        }).catch(() => showToast("Add song.mp3 next to index.html"));
+        }).catch(() => showToast("Music could not start"));
       } else {
         audioEl.pause();
         musicBtn.classList.remove("playing");
@@ -2507,7 +2507,20 @@
         });
         lines.push("END:VCALENDAR");
 
-        const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+        /* Calendar lines may be at most 75 bytes; longer ones continue on the
+           next line after a space. Never split a letter (Marathi letters are 3 bytes). */
+        const foldLine = (line) => {
+            const enc = new TextEncoder();
+            let out = "", cur = "", size = 0, limit = 75;
+            for (const ch of line) {
+                const n = enc.encode(ch).length;
+                if (size + n > limit) { out += cur + "\r\n "; cur = ""; size = 0; limit = 74; }
+                cur += ch; size += n;
+            }
+            return out + cur;
+        };
+
+        const blob = new Blob([lines.map(foldLine).join("\r\n")], { type: "text/calendar;charset=utf-8" });
         const url  = URL.createObjectURL(blob);
         const a    = document.createElement("a");
         a.href     = url;
@@ -2520,7 +2533,7 @@
 
     document.getElementById("add-calendar-btn").addEventListener("click", () => {
       downloadWeddingCalendar();
-      showToast("All 4 events added — open the file to save them");
+      showToast("Downloaded — open the file to save all 3 events");
     });
 
     /* =========================================================================
