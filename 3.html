@@ -3709,6 +3709,50 @@ a,
 button {
     -webkit-tap-highlight-color: transparent;
 }
+
+/* =========================================================
+   EVENT CARDS ON PHONES & TABLETS
+   The card keeps its 1.75:1 shape as a minimum but grows taller
+   when the text needs room (Marathi script, or the phone set to
+   larger text), so the date and time never spill out of the frame.
+   ========================================================= */
+@media(max-width:1000px){
+    .event-card{
+        overflow:visible;
+        aspect-ratio:auto;
+        min-width:0;
+        max-width:100%;
+        min-height:220px;
+        height:auto;
+        justify-content:center;
+        gap:10px;
+        padding:30px 34px 38px;
+    }
+
+    .event-card .event-icon{
+        position:static;
+        transform:none;
+        margin:0 auto;
+        flex-shrink:0;
+    }
+
+    .event-card .event-content{
+        min-height:0;
+        justify-content:center;
+        transform:none;
+    }
+
+    .event-card h3{
+        margin-bottom:8px;
+    }
+}
+
+@media(max-width:700px){
+    /* same height the old 1.75:1 card had, but free to grow */
+    .event-card{
+        min-height:min(calc((100vw - 40px) * .92 / 1.75), 240px);
+    }
+}
 </style>
 </head>
 
