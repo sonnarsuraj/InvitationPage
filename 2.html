@@ -2137,11 +2137,10 @@
         }
       ],
       photos: [
-        { src: "photos/photo1.webp", caption: "Two souls, one timeless journey" },
-        { src: "photos/photo2.webp", caption: "Every smile leads back to you" },
-        { src: "photos/photo3.webp", caption: "A promise written in the stars" },
-        { src: "photos/photo4.webp", caption: "Counting down to forever" },
-        { src: "photos/photo5.webp", caption: "Laughter, love & blessings" }
+        { src: "photos/photo1.webp", caption: "Every smile leads back to you", pos: "50% 25%" },
+        { src: "photos/photo2.webp", caption: "Two souls, one timeless journey", pos: "72% 50%" },
+        { src: "photos/photo3.webp", caption: "A promise written in the stars", pos: "50% 20%" },
+        { src: "photos/photo4.webp", caption: "Counting down to forever", pos: "50% 50%" }
       ]
     };
 
@@ -2672,6 +2671,7 @@
           img.loading = "lazy";
           img.decoding = "async";
           img.src = photo.src;
+          img.style.objectPosition = photo.pos || "50% 50%";
           img.onerror = () => { img.src = createFallbackPortrait(idx); };
           wrap.appendChild(img);
 

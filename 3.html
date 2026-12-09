@@ -1352,7 +1352,7 @@ textarea{
 
 .gallery-track{
     display:flex;
-    width:400%;
+    width:500%;
     transform:translateX(0);
     transition:transform .75s cubic-bezier(.22,.61,.36,1);
     will-change:transform;
@@ -1360,8 +1360,8 @@ textarea{
 
 .gallery-slide{
     position:relative;
-    flex:0 0 25%;
-    width:25%;
+    flex:0 0 20%;
+    width:20%;
     aspect-ratio:16/10;
     overflow:hidden;
 }
@@ -4283,39 +4283,48 @@ button {
 
             <div class="gallery-track" id="galleryTrack">
 
-                <div class="gallery-slide active" style="--photo:url('assets/gallery1.webp'); --focus:70% 50%;">
+                <div class="gallery-slide active" style="--photo:url('assets/gallery1.webp'); --focus:50% 30%;">
                     <img
                         src="assets/gallery1.webp"
                         loading="lazy"
                         decoding="async"
-                        alt="तलावाकाठी सुशांत आणि अंकिता"
+                        alt="मंदिराच्या आवारात सुशांत आणि अंकिता"
                     >
                 </div>
 
-                <div class="gallery-slide" style="--photo:url('assets/gallery2.webp'); --focus:50% 22%;">
+                <div class="gallery-slide" style="--photo:url('assets/gallery2.webp'); --focus:50% 25%;">
                     <img
                         src="assets/gallery2.webp"
+                        loading="lazy"
+                        decoding="async"
+                        alt="हसतमुख सुशांत आणि अंकिता"
+                    >
+                </div>
+
+                <div class="gallery-slide" style="--photo:url('assets/gallery3.webp'); --focus:50% 30%;">
+                    <img
+                        src="assets/gallery3.webp"
                         loading="lazy"
                         decoding="async"
                         alt="सुशांत आणि अंकिता — एक हळवा क्षण"
                     >
                 </div>
 
-                <div class="gallery-slide" style="--photo:url('assets/gallery3.webp'); --focus:50% 22%;">
-                    <img
-                        src="assets/gallery3.webp"
-                        loading="lazy"
-                        decoding="async"
-                        alt="सूर्यफुलांसोबत सुशांत आणि अंकिता"
-                    >
-                </div>
-
-                <div class="gallery-slide" style="--photo:url('assets/gallery4.webp'); --focus:50% 55%;">
+                <div class="gallery-slide" style="--photo:url('assets/gallery4.webp'); --focus:50% 60%;">
                     <img
                         src="assets/gallery4.webp"
                         loading="lazy"
                         decoding="async"
-                        alt="तलावाच्या किनारी सुशांत आणि अंकिता"
+                        alt="मंदिराच्या पायऱ्यांवर सुशांत आणि अंकिता"
+                    >
+                </div>
+
+                <div class="gallery-slide" style="--photo:url('assets/gallery5.webp'); --focus:50% 40%;">
+                    <img
+                        src="assets/gallery5.webp"
+                        loading="lazy"
+                        decoding="async"
+                        alt="सुशांत आणि अंकिता — प्रेमाचा क्षण"
                     >
                 </div>
 
@@ -4371,6 +4380,12 @@ button {
                 class="gallery-dot"
                 type="button"
                 aria-label="फोटो ४ पाहा"
+            ></button>
+
+            <button
+                class="gallery-dot"
+                type="button"
+                aria-label="फोटो ५ पाहा"
             ></button>
 
         </div>
@@ -5320,7 +5335,7 @@ document
         current = (index + slides.length) % slides.length;
 
         track.style.transform =
-            "translateX(-" + (current * 25) + "%)";
+            "translateX(-" + (current * 100 / slides.length) + "%)";
 
         slides.forEach(function(slide, i){
             slide.classList.toggle("active", i === current);

@@ -2195,11 +2195,10 @@
         }
       ],
       photos: [
-        { src: "photos/photo1.webp", caption: "दोन जीव, एक सुंदर प्रवास" },
-        { src: "photos/photo2.webp", caption: "माझे प्रत्येक हसू फक्त तुझ्यासाठी" },
-        { src: "photos/photo3.webp", caption: "ताऱ्यांच्या साक्षीने दिलेले वचन" },
-        { src: "photos/photo4.webp", caption: "आयुष्यभराच्या साथीची ओढ" },
-        { src: "photos/photo5.webp", caption: "हसू, प्रेम आणि आशीर्वाद" }
+        { src: "photos/photo1.webp", caption: "माझे प्रत्येक हसू फक्त तुझ्यासाठी", pos: "50% 25%" },
+        { src: "photos/photo2.webp", caption: "दोन जीव, एक सुंदर प्रवास", pos: "72% 50%" },
+        { src: "photos/photo3.webp", caption: "ताऱ्यांच्या साक्षीने दिलेले वचन", pos: "50% 20%" },
+        { src: "photos/photo4.webp", caption: "आयुष्यभराच्या साथीची ओढ", pos: "50% 50%" }
       ]
     };
 
@@ -2739,6 +2738,7 @@
           img.loading = "lazy";
           img.decoding = "async";
           img.src = photo.src;
+          img.style.objectPosition = photo.pos || "50% 50%";
           img.onerror = () => { img.src = createFallbackPortrait(idx); };
           wrap.appendChild(img);
 
